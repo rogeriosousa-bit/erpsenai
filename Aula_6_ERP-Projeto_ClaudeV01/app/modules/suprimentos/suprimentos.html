@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suprimentos - ERP Industrial</title>
+    <link rel="stylesheet" href="/app/assets/css/global.css">
+    <style>
+        .header-modulo {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #e67e22;
+        }
+        .btn-voltar { background:#7f8c8d; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer; }
+        nav { margin-top:10px; display:flex; gap:10px; padding:0 20px; }
+
+        .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .form-grid .full { grid-column: 1 / -1; }
+        .form-group { display:flex; flex-direction:column; gap:4px; }
+        .form-group label { font-size:.82rem; font-weight:600; color:#555; }
+        .form-group input { padding:10px 12px; border:1px solid #ddd; border-radius:6px; font-size:.95rem; transition:border .2s; }
+        .form-group input:focus { outline:none; border-color:#e67e22; }
+        .form-group input:disabled { background:#f8f9fa; color:#888; }
+
+        .cep-wrapper { display:flex; gap:8px; align-items:flex-end; }
+        .cep-wrapper input { flex:1; }
+        .btn-cep { background:#e67e22; color:white; border:none; padding:10px 16px; border-radius:6px; cursor:pointer; font-weight:600; white-space:nowrap; transition:background .2s; }
+        .btn-cep:hover { background:#d35400; }
+        .btn-cep:disabled { background:#bbb; cursor:not-allowed; }
+
+        .api-status { display:none; align-items:center; gap:8px; padding:10px 14px; border-radius:6px; font-size:.85rem; margin-top:8px; }
+        .api-status.buscando { display:flex; background:#fff3cd; border:1px solid #ffc107; color:#856404; }
+        .api-status.sucesso  { display:flex; background:#d1e7dd; border:1px solid #198754; color:#0f5132; }
+        .api-status.erro     { display:flex; background:#f8d7da; border:1px solid #dc3545; color:#842029; }
+
+        .spinner { width:14px; height:14px; border:2px solid #856404; border-top-color:transparent; border-radius:50%; animation:spin .6s linear infinite; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+
+        .badge-ativo { background:#d1e7dd; color:#0f5132; padding:2px 10px; border-radius:20px; font-size:.78rem; font-weight:600; }
+        .btn-excluir { background:#fee2e2; color:#991b1b; border:none; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:.82rem; }
+        .btn-excluir:hover { background:#fecaca; }
+
+        /* Caixa explicativa da API — didática para os alunos */
+        .api-info { background:#eef2ff; border:1px solid #c7d2fe; border-radius:8px; padding:14px 16px; margin-bottom:20px; font-size:.85rem; color:#3730a3; }
+        .api-info strong { display:block; margin-bottom:4px; }
+        .api-info code { background:#c7d2fe; padding:1px 6px; border-radius:4px; font-family:monospace; font-size:.82rem; }
+    </style>
+</head>
+<body>
+
+    <header class="header-modulo">
+        <div>
+            <small>Módulo de Operações</small>
+            <h2 style="margin:0;">🛒 Gestão de Suprimentos</h2>
+        </div>
+        <button class="btn-voltar" onclick="window.location.href='/app/app.html'">← Voltar ao Menu</button>
+    </header>
+
+    <nav>
+        <button onclick="trocarTela('cadastro')">➕ Cadastrar Fornecedor</button>
+        <button onclick="trocarTela('lista')">📋 Fornecedores Cadastrados</button>
+    </nav>
+
+    <!-- TELA 1: CADASTRO -->
+    <div id="tela-cadastro" class="container">
+        <h1>Cadastrar Fornecedor</h1>
+
+        <div class="api-info">
+            <strong>🔌 API em uso: ViaCEP</strong>
+            Digite o CEP do fornecedor e clique em "Buscar". O sistema consulta a API
+            <code>https://viacep.com.br/ws/{cep}/json/</code> e preenche o endereço automaticamente.
+            Isso é o que chamamos de <strong>consumo de API REST</strong>.
+        </div>
+
+        <div class="card">
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label>Razão Social *</label>
+                    <input type="text" id="razaoSocial" placeholder="Ex: Metalúrgica Silva Ltda">
+                </div>
+                <div class="form-group">
+                    <label>CNPJ *</label>
+                    <input type="text" id="cnpj" placeholder="00.000.000/0000-00" maxlength="18">
+                </div>
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="text" id="telefone" placeholder="(11) 99999-9999">
+                </div>
+                <div class="form-group full">
+                    <label>E-mail</label>
+                    <input type="email" id="email" placeholder="contato@fornecedor.com.br">
+                </div>
+
+                <!-- CEP com busca na API -->
+                <div class="form-group full">
+                    <label>CEP *</label>
+                    <div class="cep-wrapper">
+                        <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+                        <button class="btn-cep" id="btnBuscarCep" onclick="buscarCep()">🔍 Buscar CEP</button>
+                    </div>
+                    <div class="api-status" id="apiStatus">
+                        <div class="spinner" id="spinner"></div>
+                        <span id="apiMsg"></span>
+                    </div>
+                </div>
+
+                <!-- Campos preenchidos pela API -->
+                <div class="form-group full">
+                    <label>Logradouro — preenchido automaticamente pela API</label>
+                    <input type="text" id="logradouro" placeholder="Aguardando busca do CEP..." disabled>
+                </div>
+                <div class="form-group">
+                    <label>Bairro — preenchido pela API</label>
+                    <input type="text" id="bairro" placeholder="Aguardando..." disabled>
+                </div>
+                <div class="form-group">
+                    <label>Número</label>
+                    <input type="text" id="numero" placeholder="Ex: 1500">
+                </div>
+                <div class="form-group">
+                    <label>Cidade — preenchida pela API</label>
+                    <input type="text" id="cidade" placeholder="Aguardando..." disabled>
+                </div>
+                <div class="form-group">
+                    <label>UF — preenchida pela API</label>
+                    <input type="text" id="uf" placeholder="--" disabled>
+                </div>
+            </div>
+            <button onclick="cadastrarFornecedor()" style="margin-top:20px; background:#e67e22;">✅ Cadastrar Fornecedor</button>
+        </div>
+    </div>
+
+    <!-- TELA 2: LISTA -->
+    <div id="tela-lista" class="container" style="display:none;">
+        <h1>Fornecedores Cadastrados</h1>
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Razão Social</th>
+                        <th>CNPJ</th>
+                        <th>Cidade / UF</th>
+                        <th>Telefone</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaFornecedores"></tbody>
+            </table>
+            <p id="msgVazia" style="color:#888;text-align:center;padding:20px;display:none;">Nenhum fornecedor cadastrado ainda.</p>
+        </div>
+    </div>
+
+    <script>
+    // ============================================================
+    // TROCA DE TELAS — mesmo padrão do módulo estoque
+    // ============================================================
+    function trocarTela(nome) {
+        document.getElementById('tela-cadastro').style.display = 'none';
+        document.getElementById('tela-lista').style.display   = 'none';
+        document.getElementById('tela-' + nome).style.display = 'block';
+        if (nome === 'lista') renderizarTabela();
+    }
+
+    // ============================================================
+    // CONSUMO DA API VIACEP
+    // ============================================================
+    async function buscarCep() {
+
+        // 1. Pega o CEP e remove traço
+        const cep = document.getElementById('cep').value.replace('-', '').trim();
+
+        // 2. Valida se tem 8 números
+        if (cep.length !== 8 || isNaN(cep)) {
+            mostrarStatus('erro', '❌ CEP inválido. Digite 8 números.');
+            return;
+        }
+
+        // 3. Mostra feedback visual enquanto aguarda a API
+        mostrarStatus('buscando', 'Consultando API ViaCEP...');
+        document.getElementById('btnBuscarCep').disabled = true;
+
+        try {
+            // 4. FETCH — requisição HTTP GET para a API externa
+            //    Envia:   GET https://viacep.com.br/ws/01310100/json/
+            //    Recebe:  { "logradouro": "Av. Paulista", "bairro": "Bela Vista", ... }
+            const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+
+            // 5. Converte a resposta em objeto JavaScript
+            const dados = await resposta.json();
+
+            // 6. A API retorna { erro: true } quando o CEP não existe
+            if (dados.erro) {
+                mostrarStatus('erro', '❌ CEP não encontrado. Verifique e tente novamente.');
+                limparCamposEndereco();
+                return;
+            }
+
+            // 7. Preenche os campos com os dados retornados pela API
+            document.getElementById('logradouro').value = dados.logradouro || '';
+            document.getElementById('bairro').value     = dados.bairro     || '';
+            document.getElementById('cidade').value     = dados.localidade  || '';
+            document.getElementById('uf').value         = dados.uf          || '';
+
+            mostrarStatus('sucesso', `✅ Endereço encontrado: ${dados.localidade} / ${dados.uf}`);
+
+        } catch (erro) {
+            // 8. Cai aqui se não houver internet ou a API estiver fora do ar
+            mostrarStatus('erro', '❌ Erro de conexão. Verifique sua internet.');
+            console.error('Erro ao buscar CEP:', erro);
+
+        } finally {
+            // 9. Sempre reabilita o botão — deu certo ou não
+            document.getElementById('btnBuscarCep').disabled = false;
+        }
+    }
+
+    function mostrarStatus(tipo, mensagem) {
+        const el   = document.getElementById('apiStatus');
+        const msg  = document.getElementById('apiMsg');
+        const spin = document.getElementById('spinner');
+        el.className = 'api-status ' + tipo;
+        msg.textContent = mensagem;
+        spin.style.display = tipo === 'buscando' ? 'block' : 'none';
+    }
+
+    function limparCamposEndereco() {
+        ['logradouro','bairro','cidade','uf'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+    }
+
+    // Formata o CEP automaticamente: 01310100 → 01310-100
+    document.getElementById('cep').addEventListener('input', function () {
+        let v = this.value.replace(/\D/g, '');
+        if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5, 8);
+        this.value = v;
+    });
+
+    // ============================================================
+    // CRUD — salvo no localStorage (mesmo padrão do estoque)
+    // ============================================================
+    function cadastrarFornecedor() {
+        const razao = document.getElementById('razaoSocial').value.trim();
+        const cnpj  = document.getElementById('cnpj').value.trim();
+        const cep   = document.getElementById('cep').value.trim();
+
+        if (!razao || !cnpj || !cep) {
+            alert('Preencha os campos obrigatórios: Razão Social, CNPJ e CEP.');
+            return;
+        }
+
+        const fornecedor = {
+            id:          Date.now(),
+            razaoSocial: razao,
+            cnpj:        cnpj,
+            telefone:    document.getElementById('telefone').value,
+            email:       document.getElementById('email').value,
+            cep:         cep,
+            logradouro:  document.getElementById('logradouro').value,
+            numero:      document.getElementById('numero').value,
+            bairro:      document.getElementById('bairro').value,
+            cidade:      document.getElementById('cidade').value,
+            uf:          document.getElementById('uf').value,
+        };
+
+        const lista = JSON.parse(localStorage.getItem('fornecedores') || '[]');
+        lista.push(fornecedor);
+        localStorage.setItem('fornecedores', JSON.stringify(lista));
+
+        alert(`✅ Fornecedor "${razao}" cadastrado com sucesso!`);
+        limparFormulario();
+        trocarTela('lista');
+    }
+
+    function excluirFornecedor(id) {
+        if (!confirm('Deseja excluir este fornecedor?')) return;
+        let lista = JSON.parse(localStorage.getItem('fornecedores') || '[]');
+        lista = lista.filter(f => f.id !== id);
+        localStorage.setItem('fornecedores', JSON.stringify(lista));
+        renderizarTabela();
+    }
+
+    function renderizarTabela() {
+        const lista = JSON.parse(localStorage.getItem('fornecedores') || '[]');
+        const tbody = document.getElementById('tabelaFornecedores');
+        const vazia = document.getElementById('msgVazia');
+
+        if (lista.length === 0) {
+            tbody.innerHTML = '';
+            vazia.style.display = 'block';
+            return;
+        }
+        vazia.style.display = 'none';
+        tbody.innerHTML = lista.map(f => `
+            <tr>
+                <td><strong>${f.razaoSocial}</strong></td>
+                <td>${f.cnpj}</td>
+                <td>${f.cidade} / ${f.uf}</td>
+                <td>${f.telefone || '—'}</td>
+                <td><span class="badge-ativo">Ativo</span></td>
+                <td><button class="btn-excluir" onclick="excluirFornecedor(${f.id})">🗑 Excluir</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function limparFormulario() {
+        ['razaoSocial','cnpj','telefone','email','cep','logradouro','numero','bairro','cidade','uf']
+            .forEach(id => { document.getElementById(id).value = ''; });
+        document.getElementById('apiStatus').className = 'api-status';
+    }
+
+    trocarTela('cadastro');
+    </script>
+
+</body>
+</html>

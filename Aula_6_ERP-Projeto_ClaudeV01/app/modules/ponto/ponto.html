@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RH & Ponto Digital - ERP Industrial</title>
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════════╗
+    ║  MÓDULO: RH & PONTO DIGITAL                                      ║
+    ║  DIFERENCIAL DIDÁTICO: Este módulo usa Bootstrap 5               ║
+    ║                                                                   ║
+    ║  Compare com o módulo de Estoque (CSS puro) e perceba:           ║
+    ║  → Menos linhas de CSS escrito                                    ║
+    ║  → Componentes prontos (badges, cards, tabelas, modais)          ║
+    ║  → Responsividade automática com o sistema de grid               ║
+    ║  → Mesma qualidade visual com muito menos trabalho               ║
+    ╚══════════════════════════════════════════════════════════════════╝
+    -->
+
+    <!-- Bootstrap 5 CDN — substitui grande parte do CSS que escreveríamos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /*
+         * Aqui está o ponto de aprendizado:
+         * No módulo Estoque, o global.css tem ~25 linhas de CSS para
+         * fazer tabelas, cards, inputs, botões funcionarem.
+         *
+         * Aqui escrevemos APENAS o que é específico deste módulo.
+         * O Bootstrap já cuidou do resto.
+         */
+
+        body { background-color: #f0f2f5; }
+
+        .header-modulo {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #e74c3c; /* vermelho do módulo RH */
+        }
+
+        /* Relógio de ponto — único estilo realmente personalizado */
+        .relogio {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 4px;
+        }
+
+        .status-presente { background-color: #d1e7dd !important; }
+        .status-ausente  { background-color: #f8d7da !important; }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO — mesmo padrão do módulo Estoque -->
+    <header class="header-modulo">
+        <div>
+            <small>Módulo de Pessoas</small>
+            <h2 class="mb-0">👥 RH & Ponto Digital</h2>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="window.location.href='/app/app.html'">
+            ← Voltar ao Menu
+        </button>
+    </header>
+
+    <!-- NAVEGAÇÃO — usando classes Bootstrap em vez de CSS manual -->
+    <nav class="bg-dark px-3 pt-2">
+        <ul class="nav nav-tabs border-0">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#" onclick="trocarTela('ponto')">
+                    <i class="bi bi-clock"></i> Registrar Ponto
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#" onclick="trocarTela('funcionarios')">
+                    <i class="bi bi-people"></i> Funcionários
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#" onclick="trocarTela('relatorio')">
+                    <i class="bi bi-bar-chart"></i> Relatório
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- TELA 1: REGISTRO DE PONTO                                         -->
+    <!-- ================================================================ -->
+    <div id="tela-ponto" class="container mt-4">
+
+        <div class="row g-4">
+
+            <!-- RELÓGIO AO VIVO -->
+            <div class="col-12">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body py-4">
+                        <p class="text-muted mb-1">Horário atual</p>
+                        <div class="relogio" id="relogio">00:00:00</div>
+                        <p class="text-muted mt-1 mb-0" id="dataAtual"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGISTRAR PONTO -->
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-danger text-white">
+                        <i class="bi bi-fingerprint"></i> Registrar Ponto
+                    </div>
+                    <div class="card-body">
+
+                        <!--
+                         BOOTSTRAP: input-group junta label + campo + botão
+                         Em CSS puro precisaríamos de ~10 linhas de flexbox.
+                         Aqui: 4 linhas de HTML.
+                        -->
+                        <label class="form-label fw-semibold">Selecione o funcionário</label>
+                        <select class="form-select mb-3" id="selectFuncionario">
+                            <option value="">-- Selecione --</option>
+                        </select>
+
+                        <label class="form-label fw-semibold">Tipo de registro</label>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success btn-lg" onclick="registrarPonto('entrada')">
+                                <i class="bi bi-box-arrow-in-right"></i> Registrar Entrada
+                            </button>
+                            <button class="btn btn-danger btn-lg" onclick="registrarPonto('saida')">
+                                <i class="bi bi-box-arrow-right"></i> Registrar Saída
+                            </button>
+                        </div>
+
+                        <!-- Alert de feedback — Bootstrap já tem animação e ícone -->
+                        <div id="alertPonto" class="alert mt-3 d-none" role="alert"></div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATUS DO DIA -->
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-dark text-white">
+                        <i class="bi bi-calendar-check"></i> Status de Hoje
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Funcionário</th>
+                                    <th>Entrada</th>
+                                    <th>Saída</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaStatusDia">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-3">
+                                        Nenhum registro hoje.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TELA 2: CADASTRO DE FUNCIONÁRIOS                                  -->
+    <!-- ================================================================ -->
+    <div id="tela-funcionarios" class="container mt-4" style="display:none;">
+
+        <div class="row g-4">
+
+            <!-- FORMULÁRIO DE CADASTRO -->
+            <div class="col-md-5">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-danger text-white">
+                        <i class="bi bi-person-plus"></i> Cadastrar Funcionário
+                    </div>
+                    <div class="card-body">
+
+                        <!--
+                         BOOTSTRAP: form-label + form-control
+                         É o mesmo que: label + input estilizado
+                         Mas sem escrever nenhum CSS de input.
+                        -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nome completo *</label>
+                            <input type="text" class="form-control" id="nomeFunc"
+                                   placeholder="Ex: Maria Silva">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Cargo *</label>
+                            <input type="text" class="form-control" id="cargoFunc"
+                                   placeholder="Ex: Operador de Produção">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Setor</label>
+                            <!--
+                             Bootstrap: form-select estiliza o <select>
+                             nativo automaticamente. Zero CSS extra.
+                            -->
+                            <select class="form-select" id="setorFunc">
+                                <option value="Produção">Produção</option>
+                                <option value="Estoque">Estoque</option>
+                                <option value="Qualidade">Qualidade</option>
+                                <option value="Manutenção">Manutenção</option>
+                                <option value="Administrativo">Administrativo</option>
+                            </select>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label fw-semibold">Turno</label>
+                                <select class="form-select" id="turnoFunc">
+                                    <option value="Manhã">Manhã (06h-14h)</option>
+                                    <option value="Tarde">Tarde (14h-22h)</option>
+                                    <option value="Noite">Noite (22h-06h)</option>
+                                    <option value="Administrativo">Adm (08h-17h)</option>
+                                </select>
+                            </div>
+                            <div class="col">
+                                <label class="form-label fw-semibold">Matrícula</label>
+                                <input type="text" class="form-control" id="matriculaFunc"
+                                       placeholder="Ex: 0042">
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button class="btn btn-danger" onclick="cadastrarFuncionario()">
+                                <i class="bi bi-check-lg"></i> Cadastrar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- LISTA DE FUNCIONÁRIOS -->
+            <div class="col-md-7">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-people"></i> Funcionários Cadastrados</span>
+                        <span class="badge bg-danger" id="contadorFunc">0</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <!--
+                         Bootstrap: table-striped  → linhas alternadas
+                                    table-hover    → highlight ao passar o mouse
+                                    table-sm       → padding compacto
+                         Em CSS puro isso seriam ~15 linhas.
+                        -->
+                        <table class="table table-striped table-hover table-sm mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Matrícula</th>
+                                    <th>Nome</th>
+                                    <th>Setor</th>
+                                    <th>Turno</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaFuncionarios">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-3">
+                                        Nenhum funcionário cadastrado.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TELA 3: RELATÓRIO DE FREQUÊNCIA                                   -->
+    <!-- ================================================================ -->
+    <div id="tela-relatorio" class="container mt-4" style="display:none;">
+
+        <div class="row g-4">
+
+            <!-- CARDS DE RESUMO — Bootstrap grid em 4 colunas -->
+            <div class="col-6 col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-6 fw-bold text-success" id="totalPresentes">0</div>
+                        <small class="text-muted">Presentes hoje</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-6 fw-bold text-danger" id="totalAusentes">0</div>
+                        <small class="text-muted">Ausentes hoje</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-6 fw-bold text-primary" id="totalRegistros">0</div>
+                        <small class="text-muted">Registros total</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-6 fw-bold text-warning" id="totalFuncionarios">0</div>
+                        <small class="text-muted">Funcionários</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTÓRICO COMPLETO -->
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-clock-history"></i> Histórico de Registros</span>
+                        <button class="btn btn-outline-light btn-sm" onclick="limparHistorico()">
+                            <i class="bi bi-trash"></i> Limpar histórico
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Funcionário</th>
+                                        <th>Tipo</th>
+                                        <th>Data</th>
+                                        <th>Horário</th>
+                                        <th>Setor</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelaHistorico">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted py-3">
+                                            Nenhum registro encontrado.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS — necessário para componentes interativos (modals, alerts, etc) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // ================================================================
+    // TROCA DE TELAS — mesmo padrão do módulo Estoque
+    // ================================================================
+    function trocarTela(nome) {
+        document.getElementById('tela-ponto').style.display        = 'none';
+        document.getElementById('tela-funcionarios').style.display = 'none';
+        document.getElementById('tela-relatorio').style.display    = 'none';
+        document.getElementById('tela-' + nome).style.display      = 'block';
+
+        if (nome === 'relatorio') atualizarRelatorio();
+        if (nome === 'ponto') popularSelectFuncionarios();
+    }
+
+    // ================================================================
+    // RELÓGIO AO VIVO — JS puro, sem Bootstrap
+    // ================================================================
+    function atualizarRelogio() {
+        const agora = new Date();
+
+        // Hora no formato 00:00:00
+        const hora = agora.toLocaleTimeString('pt-BR');
+        document.getElementById('relogio').textContent = hora;
+
+        // Data por extenso: Sexta-feira, 23 de maio de 2026
+        const data = agora.toLocaleDateString('pt-BR', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        document.getElementById('dataAtual').textContent =
+            data.charAt(0).toUpperCase() + data.slice(1);
+    }
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+
+    // ================================================================
+    // FUNCIONÁRIOS — CRUD no localStorage
+    // ================================================================
+    function getFuncionarios() {
+        return JSON.parse(localStorage.getItem('rh_funcionarios') || '[]');
+    }
+    function setFuncionarios(lista) {
+        localStorage.setItem('rh_funcionarios', JSON.stringify(lista));
+    }
+
+    function cadastrarFuncionario() {
+        const nome      = document.getElementById('nomeFunc').value.trim();
+        const cargo     = document.getElementById('cargoFunc').value.trim();
+        const setor     = document.getElementById('setorFunc').value;
+        const turno     = document.getElementById('turnoFunc').value;
+        const matricula = document.getElementById('matriculaFunc').value.trim();
+
+        if (!nome || !cargo) {
+            alert('Preencha pelo menos o Nome e o Cargo.');
+            return;
+        }
+
+        const funcionario = {
+            id:        Date.now(),
+            nome,
+            cargo,
+            setor,
+            turno,
+            matricula: matricula || '#' + String(getFuncionarios().length + 1).padStart(4, '0')
+        };
+
+        const lista = getFuncionarios();
+        lista.push(funcionario);
+        setFuncionarios(lista);
+
+        renderizarFuncionarios();
+        popularSelectFuncionarios();
+
+        // Limpar campos após cadastro
+        ['nomeFunc','cargoFunc','matriculaFunc'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+
+        alert(`✅ Funcionário "${nome}" cadastrado!`);
+    }
+
+    function excluirFuncionario(id) {
+        if (!confirm('Excluir este funcionário?')) return;
+        setFuncionarios(getFuncionarios().filter(f => f.id !== id));
+        renderizarFuncionarios();
+        popularSelectFuncionarios();
+    }
+
+    function renderizarFuncionarios() {
+        const lista  = getFuncionarios();
+        const tbody  = document.getElementById('tabelaFuncionarios');
+        const contador = document.getElementById('contadorFunc');
+
+        contador.textContent = lista.length;
+
+        if (lista.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-3">Nenhum funcionário cadastrado.</td></tr>`;
+            return;
+        }
+
+        /*
+         * BOOTSTRAP: badge para mostrar o setor com cor dinâmica.
+         * Em CSS puro precisaríamos criar uma classe .badge-setor.
+         * Aqui usamos as classes prontas: badge bg-primary, bg-warning, etc.
+         */
+        const coresSetor = {
+            'Produção':      'danger',
+            'Estoque':       'primary',
+            'Qualidade':     'success',
+            'Manutenção':    'warning',
+            'Administrativo':'secondary'
+        };
+
+        tbody.innerHTML = lista.map(f => `
+            <tr>
+                <td><code>${f.matricula}</code></td>
+                <td><strong>${f.nome}</strong><br><small class="text-muted">${f.cargo}</small></td>
+                <td><span class="badge bg-${coresSetor[f.setor] || 'secondary'}">${f.setor}</span></td>
+                <td>${f.turno}</td>
+                <td>
+                    <button class="btn btn-outline-danger btn-sm"
+                            onclick="excluirFuncionario(${f.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function popularSelectFuncionarios() {
+        const select = document.getElementById('selectFuncionario');
+        const lista  = getFuncionarios();
+        select.innerHTML = '<option value="">-- Selecione --</option>' +
+            lista.map(f => `<option value="${f.id}">${f.matricula} — ${f.nome}</option>`).join('');
+    }
+
+    // ================================================================
+    // REGISTRO DE PONTO
+    // ================================================================
+    function getRegistros() {
+        return JSON.parse(localStorage.getItem('rh_registros') || '[]');
+    }
+
+    function registrarPonto(tipo) {
+        const idFunc = document.getElementById('selectFuncionario').value;
+        if (!idFunc) {
+            mostrarAlerta('warning', 'Selecione um funcionário antes de registrar.');
+            return;
+        }
+
+        const funcionario = getFuncionarios().find(f => f.id == idFunc);
+        const agora       = new Date();
+
+        const registro = {
+            id:          Date.now(),
+            funcionario: funcionario.nome,
+            setor:       funcionario.setor,
+            tipo,
+            data:        agora.toLocaleDateString('pt-BR'),
+            hora:        agora.toLocaleTimeString('pt-BR'),
+            timestamp:   agora.getTime()
+        };
+
+        const registros = getRegistros();
+        registros.unshift(registro); // adiciona no início
+        localStorage.setItem('rh_registros', JSON.stringify(registros));
+
+        const emoji = tipo === 'entrada' ? '✅' : '🔴';
+        const label = tipo === 'entrada' ? 'Entrada' : 'Saída';
+        mostrarAlerta(
+            tipo === 'entrada' ? 'success' : 'danger',
+            `${emoji} ${label} registrada para <strong>${funcionario.nome}</strong> às ${registro.hora}`
+        );
+
+        atualizarStatusDia();
+    }
+
+    function mostrarAlerta(tipo, mensagem) {
+        /*
+         * BOOTSTRAP: alert-success, alert-danger, alert-warning
+         * são classes prontas com cor, ícone e espaçamento.
+         * Em CSS puro precisaríamos criar .alerta, .alerta-verde, etc.
+         */
+        const el = document.getElementById('alertPonto');
+        el.className = `alert alert-${tipo} mt-3`;
+        el.innerHTML = mensagem;
+        el.classList.remove('d-none');
+        setTimeout(() => el.classList.add('d-none'), 4000);
+    }
+
+    function atualizarStatusDia() {
+        const hoje      = new Date().toLocaleDateString('pt-BR');
+        const registros = getRegistros().filter(r => r.data === hoje);
+        const tbody     = document.getElementById('tabelaStatusDia');
+
+        // Agrupa por funcionário
+        const porFuncionario = {};
+        registros.forEach(r => {
+            if (!porFuncionario[r.funcionario]) {
+                porFuncionario[r.funcionario] = { entrada: null, saida: null };
+            }
+            porFuncionario[r.funcionario][r.tipo] = r.hora;
+        });
+
+        if (Object.keys(porFuncionario).length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Nenhum registro hoje.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = Object.entries(porFuncionario).map(([nome, reg]) => {
+            const presente = reg.entrada && !reg.saida;
+            const concluido = reg.entrada && reg.saida;
+
+            /*
+             * BOOTSTRAP: badge com cores semânticas
+             * badge bg-success = verde (presente)
+             * badge bg-secondary = cinza (concluído)
+             * badge bg-danger = vermelho (ausente/só saída)
+             */
+            let statusBadge;
+            if (concluido)      statusBadge = `<span class="badge bg-secondary">Concluído</span>`;
+            else if (presente)  statusBadge = `<span class="badge bg-success">Presente</span>`;
+            else                statusBadge = `<span class="badge bg-warning text-dark">Irregular</span>`;
+
+            return `
+                <tr>
+                    <td>${nome}</td>
+                    <td>${reg.entrada || '<span class="text-muted">—</span>'}</td>
+                    <td>${reg.saida   || '<span class="text-muted">—</span>'}</td>
+                    <td>${statusBadge}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    // ================================================================
+    // RELATÓRIO
+    // ================================================================
+    function atualizarRelatorio() {
+        const hoje      = new Date().toLocaleDateString('pt-BR');
+        const registros = getRegistros();
+        const hoje_regs = registros.filter(r => r.data === hoje);
+        const funcionarios = getFuncionarios();
+
+        // Contar presentes (quem tem entrada hoje)
+        const nomesPresentes = [...new Set(
+            hoje_regs.filter(r => r.tipo === 'entrada').map(r => r.funcionario)
+        )];
+
+        document.getElementById('totalPresentes').textContent   = nomesPresentes.length;
+        document.getElementById('totalAusentes').textContent    = Math.max(0, funcionarios.length - nomesPresentes.length);
+        document.getElementById('totalRegistros').textContent   = registros.length;
+        document.getElementById('totalFuncionarios').textContent = funcionarios.length;
+
+        // Histórico completo
+        const tbody = document.getElementById('tabelaHistorico');
+        if (registros.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-3">Nenhum registro encontrado.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = registros.map(r => `
+            <tr>
+                <td><strong>${r.funcionario}</strong></td>
+                <td>
+                    <span class="badge bg-${r.tipo === 'entrada' ? 'success' : 'danger'}">
+                        ${r.tipo === 'entrada' ? '↗ Entrada' : '↙ Saída'}
+                    </span>
+                </td>
+                <td>${r.data}</td>
+                <td><code>${r.hora}</code></td>
+                <td>${r.setor}</td>
+            </tr>
+        `).join('');
+    }
+
+    function limparHistorico() {
+        if (!confirm('Apagar todo o histórico de registros? Esta ação não pode ser desfeita.')) return;
+        localStorage.removeItem('rh_registros');
+        atualizarRelatorio();
+        atualizarStatusDia();
+    }
+
+    // ================================================================
+    // INICIALIZAÇÃO
+    // ================================================================
+    trocarTela('ponto');
+    renderizarFuncionarios();
+    atualizarStatusDia();
+    </script>
+
+</body>
+</html>

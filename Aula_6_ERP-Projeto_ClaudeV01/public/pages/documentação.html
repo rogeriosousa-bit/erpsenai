@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação Técnica — ERP Industrial</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #273548;
+            --border: #334155;
+            --accent: #06b6d4;
+            --accent2: #22c55e;
+            --warn: #f59e0b;
+            --danger: #ef4444;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --code-bg: #0d1117;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        .sidebar {
+            width: 260px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 28px 0;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .sidebar-logo { padding: 0 24px 24px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+        .sidebar-logo h2 { font-size: 1rem; color: var(--accent); letter-spacing: 0.5px; }
+        .sidebar-logo p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+        .nav-section { padding: 8px 24px 4px; font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 12px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 24px; color: var(--muted); text-decoration: none;
+            font-size: 0.88rem; transition: 0.15s; border-left: 3px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--text); background: var(--surface2); border-left-color: var(--accent); }
+        .main { margin-left: 260px; flex: 1; padding: 48px; max-width: 960px; }
+        .section { margin-bottom: 64px; scroll-margin-top: 32px; }
+        h1 { font-size: 2rem; color: var(--text); margin-bottom: 8px; }
+        h2 { font-size: 1.4rem; color: var(--accent); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        h3 { font-size: 1.05rem; color: var(--text); margin: 20px 0 8px; }
+        p { color: var(--muted); margin-bottom: 12px; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+        .badge-version { background: #1d4ed833; color: #60a5fa; border: 1px solid #1d4ed8; }
+        .badge-status { background: #16a34a22; color: #4ade80; border: 1px solid #16a34a; }
+        .folder-tree {
+            background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+            padding: 24px; font-family: 'Consolas', monospace; font-size: 0.85rem; line-height: 1.9;
+        }
+        .tree-dir { color: #60a5fa; font-weight: 600; }
+        .tree-comment { color: #6b7280; font-style: italic; }
+        .tree-indent { padding-left: 20px; display: block; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+        .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+        .info-card .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+        .info-card .value { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88rem; }
+        th { background: var(--surface2); color: var(--muted); font-weight: 600; padding: 10px 14px; text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+        tr:hover td { background: var(--surface); }
+        td code, p code { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.82rem; color: var(--accent); font-family: monospace; }
+        .code-block {
+            background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+            padding: 20px; font-family: monospace; font-size: 0.84rem; line-height: 1.7; overflow-x: auto; margin: 12px 0;
+        }
+        .code-block .kw { color: #c084fc; }
+        .code-block .fn { color: #60a5fa; }
+        .code-block .str { color: #4ade80; }
+        .code-block .cm { color: #6b7280; font-style: italic; }
+        .callout { border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: 0.9rem; display: flex; gap: 12px; align-items: flex-start; }
+        .callout-info { background: #0e4f6322; border: 1px solid #0891b2; }
+        .callout-warn { background: #78350f22; border: 1px solid #d97706; }
+        .callout p { margin: 0; }
+        .callout-info p { color: #7dd3fc; }
+        .callout-warn p { color: #fcd34d; }
+        .pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .pill-ok { background: #16a34a22; color: #4ade80; }
+        .pill-wip { background: #78350f22; color: #fcd34d; }
+        .pill-missing { background: #7f1d1d22; color: #f87171; }
+        /* DIAGRAMA */
+        .diagram-wrap { min-width: 700px; padding: 32px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+        .diagram-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; font-size: 0.8rem; }
+        .leg { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+        .leg-dot { width: 12px; height: 12px; border-radius: 3px; }
+        svg.mapa { width: 100%; height: auto; font-family: 'Segoe UI', sans-serif; }
+        .doc-footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+    </style>
+</head>
+<body>
+<nav class="sidebar">
+    <div class="sidebar-logo">
+        <h2>📘 ERP Industrial</h2>
+        <p>Documentação Técnica v1.0</p>
+    </div>
+    <div class="nav-section">Visão Geral</div>
+    <a href="#intro" class="nav-link">🏠 Introdução</a>
+    <a href="#tecnologias" class="nav-link">⚙️ Tecnologias</a>
+    <a href="#estrutura" class="nav-link">📁 Estrutura de Pastas</a>
+    <div class="nav-section">Arquitetura</div>
+    <a href="#diagrama" class="nav-link">🗺️ Mapa do Sistema</a>
+    <a href="#componentes" class="nav-link">🧩 Componentes</a>
+    <a href="#autenticacao" class="nav-link">🔒 Autenticação</a>
+    <div class="nav-section">Módulos</div>
+    <a href="#modulos-publico" class="nav-link">🌐 Site Público</a>
+    <a href="#modulos-app" class="nav-link">📦 Módulos ERP</a>
+    <div class="nav-section">Desenvolvimento</div>
+    <a href="#nova-pagina" class="nav-link">➕ Criar Nova Página</a>
+    <a href="#novo-modulo" class="nav-link">🔧 Criar Novo Módulo</a>
+    <a href="#pendencias" class="nav-link">📋 Pendências</a>
+</nav>
+
+<main class="main">
+
+    <section class="section" id="intro">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <h1>ERP Industrial</h1>
+            <span class="badge badge-version">v1.0</span>
+            <span class="badge badge-status">Em desenvolvimento</span>
+        </div>
+        <p>Sistema de gestão industrial desenvolvido como projeto educacional, simulando um ERP real com múltiplos módulos. Dividido em <strong style="color:var(--text)">site público</strong> (institucional) e <strong style="color:var(--text)">app interno</strong> (protegido por autenticação).</p>
+        <div class="info-grid">
+            <div class="info-card"><div class="label">Linguagem</div><div class="value">HTML, CSS, JavaScript puro</div></div>
+            <div class="info-card"><div class="label">Armazenamento</div><div class="value">localStorage / sessionStorage</div></div>
+            <div class="info-card"><div class="label">Servidor necessário</div><div class="value">Live Server (VS Code) ou qualquer HTTP</div></div>
+            <div class="info-card"><div class="label">Dependências externas</div><div class="value">Nenhuma (zero bibliotecas)</div></div>
+        </div>
+        <div class="callout callout-info"><span>💡</span><p>Use a extensão <strong>Live Server</strong> no VS Code e abra <code>public/pages/index.html</code>. O <code>fetch()</code> dos componentes requer protocolo HTTP — abrir direto no navegador não funciona.</p></div>
+    </section>
+
+    <section class="section" id="tecnologias">
+        <h2>⚙️ Tecnologias Utilizadas</h2>
+        <table>
+            <thead><tr><th>Tecnologia</th><th>Uso no projeto</th><th>Onde aparece</th></tr></thead>
+            <tbody>
+                <tr><td>HTML5</td><td>Estrutura de todas as páginas e componentes</td><td>Todos os arquivos .html</td></tr>
+                <tr><td>CSS3</td><td>Estilização, Flexbox e Grid</td><td><code>assets/css/</code></td></tr>
+                <tr><td>JavaScript ES6</td><td>Lógica de autenticação, componentes, módulos</td><td><code>assets/js/</code></td></tr>
+                <tr><td>Fetch API</td><td>Carregamento dinâmico de header/footer</td><td><code>component.js</code></td></tr>
+                <tr><td>localStorage</td><td>Persistência de usuário e dados de estoque</td><td><code>login.js</code>, <code>estoque.js</code></td></tr>
+                <tr><td>DOM API</td><td>Manipulação dinâmica de tabelas e telas SPA</td><td><code>estoque.js</code></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section" id="estrutura">
+        <h2>📁 Estrutura de Pastas</h2>
+        <p>Dois ambientes separados: <code>/public</code> para o site institucional e <code>/app</code> para o sistema interno.</p>
+        <div class="folder-tree">
+<span class="tree-dir">ERP-Projeto/</span>
+<span class="tree-indent"><span class="tree-dir">📁 public/</span>  <span class="tree-comment">← Site institucional (visitantes)</span>
+<span class="tree-indent"><span class="tree-dir">📁 pages/</span>
+<span class="tree-indent">  index.html          <span class="tree-comment">← Home (entrada pública)</span></span>
+<span class="tree-indent">  login.html          <span class="tree-comment">← Cadastro e login</span></span>
+<span class="tree-indent">  sobre.html · funcionalidades.html · planos.html</span>
+<span class="tree-indent">  depoimentos.html · integracoes.html · faq.html</span>
+<span class="tree-indent">  <span style="color:#f59e0b">blog.html  contato.html   <span class="tree-comment">← ⚠️ pendentes</span></span></span>
+<span class="tree-indent">  _template.html      <span class="tree-comment">← modelo para novas páginas</span></span></span>
+<span class="tree-indent"><span class="tree-dir">📁 components/</span>   header.html  ·  footer.html</span>
+<span class="tree-indent"><span class="tree-dir">📁 assets/</span>
+<span class="tree-indent">  css/  layout.css · index.css · login.css · template.css</span>
+<span class="tree-indent">  js/   component.js · login.js</span></span></span>
+
+<span class="tree-indent"><span class="tree-dir">📁 app/</span>  <span class="tree-comment">← Sistema ERP (protegido por login)</span>
+<span class="tree-indent">  app.html            <span class="tree-comment">← Dashboard com cards dos módulos</span></span>
+<span class="tree-indent"><span class="tree-dir">📁 modules/</span>
+<span class="tree-indent">  <span class="tree-dir">estoque/</span>   estoque.html  <span class="tree-comment">← ✅ implementado</span></span>
+<span class="tree-indent">  <span style="color:#f59e0b"><span class="tree-dir">producao/</span>             <span class="tree-comment">← ⚠️ pasta vazia</span></span></span>
+<span class="tree-indent">  <span style="color:#ef4444">manutencao/ · ponto/ · pedidos/ · qualidade/ · suprimentos/ · treinamento/  <span class="tree-comment">← ❌</span></span></span></span>
+<span class="tree-indent"><span class="tree-dir">📁 assets/</span>
+<span class="tree-indent">  css/  app.css · global.css</span>
+<span class="tree-indent">  js/   app.js · estoque.js</span></span></span>
+
+<span class="tree-indent">readme.md</span>
+        </div>
+    </section>
+
+    <section class="section" id="diagrama">
+        <h2>🗺️ Mapa do Sistema</h2>
+        <p>Fluxo completo de navegação — do visitante anônimo até os módulos do ERP.</p>
+        <div class="diagram-legend">
+            <div class="leg"><div class="leg-dot" style="background:#3b82f6"></div> Entrada</div>
+            <div class="leg"><div class="leg-dot" style="background:#16a34a"></div> Implementado</div>
+            <div class="leg"><div class="leg-dot" style="background:#d97706"></div> Parcial</div>
+            <div class="leg"><div class="leg-dot" style="background:#a855f7"></div> Não criado</div>
+            <div class="leg"><div class="leg-dot" style="background:#0284c7"></div> App (pós-login)</div>
+        </div>
+        <div class="diagram-wrap">
+        <svg class="mapa" viewBox="0 0 900 760" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+                <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+            </defs>
+
+            <!-- ZONA PÚBLICA -->
+            <text x="20" y="22" font-size="10" font-weight="700" fill="#475569" letter-spacing="1" font-family="Segoe UI, sans-serif">ZONA PÚBLICA — /public</text>
+
+            <!-- index.html -->
+            <rect x="355" y="36" width="140" height="42" rx="8" fill="#1d4ed8" stroke="#3b82f6" stroke-width="2"/>
+            <text x="425" y="57" font-size="12" font-weight="700" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">index.html</text>
+            <text x="425" y="71" font-size="9" fill="#bfdbfe" text-anchor="middle" font-family="Segoe UI,sans-serif">Home institucional</text>
+
+            <!-- login.html -->
+            <rect x="355" y="118" width="140" height="42" rx="8" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="425" y="137" font-size="12" font-weight="600" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">login.html</text>
+            <text x="425" y="151" font-size="9" fill="#86efac" text-anchor="middle" font-family="Segoe UI,sans-serif">Cadastro + Autenticação</text>
+
+            <line x1="425" y1="78" x2="425" y2="118" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr-ok)"/>
+
+            <!-- HEADER NAV label -->
+            <text x="20" y="188" font-size="9" font-weight="700" fill="#4ade80" letter-spacing="0.5" font-family="Segoe UI,sans-serif">HEADER NAV — component.js carrega em todas as páginas</text>
+
+            <!-- Páginas do header -->
+            <rect x="20"  y="200" width="95"  height="38" rx="7" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="67"  y="219" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">sobre.html</text>
+
+            <rect x="125" y="200" width="95"  height="38" rx="7" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="172" y="215" font-size="9" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">funcionalidades</text>
+            <text x="172" y="229" font-size="9" fill="#86efac" text-anchor="middle" font-family="Segoe UI,sans-serif">.html</text>
+
+            <rect x="230" y="200" width="95"  height="38" rx="7" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="277" y="219" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">planos.html</text>
+
+            <rect x="335" y="200" width="95"  height="38" rx="7" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="382" y="219" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">depoimentos</text>
+
+            <rect x="440" y="200" width="95"  height="38" rx="7" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="487" y="219" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">integracoes</text>
+
+            <rect x="545" y="200" width="80"  height="38" rx="7" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="585" y="219" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">faq.html</text>
+
+            <rect x="635" y="200" width="80"  height="38" rx="7" fill="#3b0764" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="675" y="214" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">blog.html</text>
+            <text x="675" y="228" font-size="8" fill="#d8b4fe" text-anchor="middle" font-family="Segoe UI,sans-serif">⚠ pendente</text>
+
+            <rect x="725" y="200" width="80"  height="38" rx="7" fill="#3b0764" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="765" y="214" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">contato</text>
+            <text x="765" y="228" font-size="8" fill="#d8b4fe" text-anchor="middle" font-family="Segoe UI,sans-serif">⚠ pendente</text>
+
+            <!-- setas index → páginas (tracejadas) -->
+            <line x1="410" y1="57" x2="67"  y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="415" y1="57" x2="172" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="420" y1="57" x2="277" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="425" y1="57" x2="382" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="430" y1="57" x2="487" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="435" y1="57" x2="585" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="440" y1="57" x2="675" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+            <line x1="445" y1="57" x2="765" y2="200" stroke="#334155" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+
+            <!-- ZONA APP -->
+            <text x="20" y="282" font-size="10" font-weight="700" fill="#475569" letter-spacing="1" font-family="Segoe UI,sans-serif">ZONA APP — /app (protegida por app.js)</text>
+
+            <!-- app.html -->
+            <rect x="315" y="296" width="220" height="48" rx="8" fill="#0c4a6e" stroke="#0284c7" stroke-width="2"/>
+            <text x="425" y="315" font-size="12" font-weight="700" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">app.html — Dashboard</text>
+            <text x="425" y="333" font-size="9" fill="#7dd3fc" text-anchor="middle" font-family="Segoe UI,sans-serif">Cards dos Módulos ERP</text>
+
+            <!-- login → app com proteção -->
+            <line x1="425" y1="160" x2="425" y2="296" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-ok)"/>
+            <rect x="438" y="218" width="100" height="24" rx="4" fill="#14532d" stroke="#16a34a" stroke-width="1"/>
+            <text x="488" y="230" font-size="9" fill="#4ade80" text-anchor="middle" font-family="Segoe UI,sans-serif">🔒 app.js verifica</text>
+            <text x="488" y="242" font-size="8" fill="#86efac" text-anchor="middle" font-family="Segoe UI,sans-serif">localStorage</text>
+
+            <!-- MÓDULOS -->
+            <text x="20" y="376" font-size="10" font-weight="700" fill="#475569" letter-spacing="1" font-family="Segoe UI,sans-serif">MÓDULOS ERP — /app/modules/</text>
+
+            <!-- estoque -->
+            <rect x="20"  y="390" width="108" height="50" rx="7" fill="#0e4f63" stroke="#06b6d4" stroke-width="1.5"/>
+            <text x="74"  y="410" font-size="10" font-weight="600" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">📦 Estoque</text>
+            <text x="74"  y="425" font-size="8" fill="#67e8f9" text-anchor="middle" font-family="Segoe UI,sans-serif">✅ implementado</text>
+
+            <!-- producao -->
+            <rect x="140" y="390" width="108" height="50" rx="7" fill="#78350f" stroke="#d97706" stroke-width="1.5"/>
+            <text x="194" y="410" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">⚙️ Produção</text>
+            <text x="194" y="425" font-size="8" fill="#fcd34d" text-anchor="middle" font-family="Segoe UI,sans-serif">⚠ pasta vazia</text>
+
+            <!-- manutencao -->
+            <rect x="260" y="390" width="108" height="50" rx="7" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="314" y="410" font-size="10" fill="#c7d2fe" text-anchor="middle" font-family="Segoe UI,sans-serif">🔧 Manutenção</text>
+            <text x="314" y="425" font-size="8" fill="#818cf8" text-anchor="middle" font-family="Segoe UI,sans-serif">❌ não criado</text>
+
+            <!-- ponto -->
+            <rect x="380" y="390" width="108" height="50" rx="7" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="434" y="410" font-size="10" fill="#c7d2fe" text-anchor="middle" font-family="Segoe UI,sans-serif">👥 RH/Ponto</text>
+            <text x="434" y="425" font-size="8" fill="#818cf8" text-anchor="middle" font-family="Segoe UI,sans-serif">❌ não criado</text>
+
+            <!-- pedidos -->
+            <rect x="500" y="390" width="108" height="50" rx="7" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="554" y="410" font-size="10" fill="#c7d2fe" text-anchor="middle" font-family="Segoe UI,sans-serif">📋 Pedidos</text>
+            <text x="554" y="425" font-size="8" fill="#818cf8" text-anchor="middle" font-family="Segoe UI,sans-serif">❌ não criado</text>
+
+            <!-- qualidade -->
+            <rect x="620" y="390" width="108" height="50" rx="7" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="674" y="410" font-size="10" fill="#c7d2fe" text-anchor="middle" font-family="Segoe UI,sans-serif">✅ Qualidade</text>
+            <text x="674" y="425" font-size="8" fill="#818cf8" text-anchor="middle" font-family="Segoe UI,sans-serif">❌ não criado</text>
+
+            <!-- suprimentos -->
+            <rect x="80"  y="460" width="108" height="50" rx="7" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="134" y="480" font-size="10" fill="#c7d2fe" text-anchor="middle" font-family="Segoe UI,sans-serif">🛒 Suprimentos</text>
+            <text x="134" y="495" font-size="8" fill="#818cf8" text-anchor="middle" font-family="Segoe UI,sans-serif">❌ não criado</text>
+
+            <!-- treinamento -->
+            <rect x="200" y="460" width="108" height="50" rx="7" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="254" y="480" font-size="10" fill="#c7d2fe" text-anchor="middle" font-family="Segoe UI,sans-serif">🎓 Treinamento</text>
+            <text x="254" y="495" font-size="8" fill="#818cf8" text-anchor="middle" font-family="Segoe UI,sans-serif">❌ não criado</text>
+
+            <!-- dashboard → módulos -->
+            <line x1="390" y1="344" x2="74"  y2="390" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+            <line x1="400" y1="344" x2="194" y2="390" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+            <line x1="415" y1="344" x2="314" y2="390" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+            <line x1="425" y1="344" x2="434" y2="390" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+            <line x1="440" y1="344" x2="554" y2="390" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+            <line x1="455" y1="344" x2="674" y2="390" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+            <line x1="395" y1="344" x2="134" y2="460" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+            <line x1="405" y1="344" x2="254" y2="460" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+
+            <!-- DETALHE ESTOQUE -->
+            <text x="20" y="540" font-size="10" font-weight="700" fill="#475569" letter-spacing="1" font-family="Segoe UI,sans-serif">DETALHE: MÓDULO ESTOQUE — SPA com trocarTela()</text>
+
+            <rect x="20"  y="554" width="140" height="40" rx="7" fill="#0c4a6e" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="90"  y="574" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">📥 Tela: Recebimento</text>
+
+            <rect x="180" y="554" width="140" height="40" rx="7" fill="#0c4a6e" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="250" y="574" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">📊 Tela: Controle</text>
+
+            <rect x="350" y="554" width="170" height="40" rx="7" fill="#14532d" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="435" y="567" font-size="10" fill="white" text-anchor="middle" font-family="Segoe UI,sans-serif">💾 localStorage</text>
+            <text x="435" y="582" font-size="8" fill="#86efac" text-anchor="middle" font-family="Segoe UI,sans-serif">dados persistidos no browser</text>
+
+            <line x1="74"  y1="440" x2="74"  y2="554" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+            <line x1="160" y1="574" x2="180" y2="574" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+            <line x1="320" y1="574" x2="350" y2="574" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-ok)"/>
+
+            <!-- CSS COMPARTILHADO -->
+            <text x="20" y="624" font-size="10" font-weight="700" fill="#475569" letter-spacing="1" font-family="Segoe UI,sans-serif">CSS COMPARTILHADO</text>
+
+            <rect x="20"  y="638" width="130" height="36" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+            <text x="85"  y="655" font-size="10" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI,sans-serif">layout.css</text>
+            <text x="85"  y="668" font-size="8" fill="#64748b" text-anchor="middle" font-family="Segoe UI,sans-serif">header · footer · menu</text>
+
+            <rect x="165" y="638" width="130" height="36" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+            <text x="230" y="655" font-size="10" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI,sans-serif">global.css</text>
+            <text x="230" y="668" font-size="8" fill="#64748b" text-anchor="middle" font-family="Segoe UI,sans-serif">cards · inputs · tabelas</text>
+
+            <rect x="310" y="638" width="130" height="36" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+            <text x="375" y="655" font-size="10" fill="#e2e8f0" text-anchor="middle" font-family="Segoe UI,sans-serif">app.css</text>
+            <text x="375" y="668" font-size="8" fill="#64748b" text-anchor="middle" font-family="Segoe UI,sans-serif">dashboard do ERP</text>
+
+            <text x="460" y="660" font-size="9" fill="#475569" font-family="Segoe UI,sans-serif">← cada página importa o css base + seu próprio css</text>
+        </svg>
+        </div>
+    </section>
+
+    <section class="section" id="componentes">
+        <h2>🧩 Sistema de Componentes</h2>
+        <p>Header e footer são carregados via <code>fetch()</code> em todas as páginas públicas. Evita duplicação de código.</p>
+        <div class="code-block">
+<span class="cm">// component.js</span>
+<span class="kw">function</span> <span class="fn">carregarComponente</span>(id, arquivo) {
+    <span class="fn">fetch</span>(arquivo)
+        .<span class="fn">then</span>(res => res.<span class="fn">text</span>())
+        .<span class="fn">then</span>(data => {
+            document.<span class="fn">getElementById</span>(id).innerHTML = data;
+        });
+}
+document.<span class="fn">addEventListener</span>(<span class="str">"DOMContentLoaded"</span>, () => {
+    <span class="fn">carregarComponente</span>(<span class="str">"header"</span>, <span class="str">"../components/header.html"</span>);
+    <span class="fn">carregarComponente</span>(<span class="str">"footer"</span>, <span class="str">"../components/footer.html"</span>);
+});
+        </div>
+        <div class="callout callout-warn"><span>⚠️</span><p>O <code>fetch()</code> é bloqueado quando o arquivo é aberto via <code>file://</code>. Use sempre um servidor HTTP.</p></div>
+    </section>
+
+    <section class="section" id="autenticacao">
+        <h2>🔒 Autenticação</h2>
+        <table>
+            <thead><tr><th>Etapa</th><th>Arquivo</th><th>O que acontece</th></tr></thead>
+            <tbody>
+                <tr><td>1. Cadastro</td><td><code>login.js</code></td><td>Salva <code>{email, senha}</code> no localStorage como JSON</td></tr>
+                <tr><td>2. Login</td><td><code>login.js</code></td><td>Compara credenciais, seta <code>logado: "true"</code> e redireciona</td></tr>
+                <tr><td>3. Proteção</td><td><code>app.js</code></td><td>Verifica <code>logado === "true"</code> ao carregar; redireciona se falso</td></tr>
+                <tr><td>4. Logout</td><td><code>app.js</code></td><td>Remove a chave <code>logado</code> e volta para index</td></tr>
+            </tbody>
+        </table>
+        <div class="callout callout-warn"><span>⚠️</span><p>Desafio da aula: migrar de <code>localStorage</code> para <code>sessionStorage</code>. A diferença: sessionStorage é apagado ao fechar a aba.</p></div>
+    </section>
+
+    <section class="section" id="modulos-publico">
+        <h2>🌐 Páginas do Site Público</h2>
+        <table>
+            <thead><tr><th>Página</th><th>Arquivo</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Home</td><td><code>index.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Login / Cadastro</td><td><code>login.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Sobre</td><td><code>sobre.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Funcionalidades</td><td><code>funcionalidades.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Planos</td><td><code>planos.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Depoimentos</td><td><code>depoimentos.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Integrações</td><td><code>integracoes.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>FAQ</td><td><code>faq.html</code></td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Blog</td><td><code>blog.html</code></td><td><span class="pill pill-missing">❌ pendente</span></td></tr>
+                <tr><td>Contato</td><td><code>contato.html</code></td><td><span class="pill pill-missing">❌ pendente</span></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section" id="modulos-app">
+        <h2>📦 Módulos ERP</h2>
+        <table>
+            <thead><tr><th>Módulo</th><th>Caminho</th><th>Conceito</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Estoque</td><td><code>modules/estoque/estoque.html</code></td><td>SPA + localStorage</td><td><span class="pill pill-ok">✅ pronto</span></td></tr>
+                <tr><td>Produção</td><td><code>modules/producao/</code></td><td>—</td><td><span class="pill pill-wip">⚠ pasta vazia</span></td></tr>
+                <tr><td>Manutenção</td><td><code>modules/manutencao/</code></td><td>—</td><td><span class="pill pill-missing">❌ não criado</span></td></tr>
+                <tr><td>RH / Ponto</td><td><code>modules/ponto/</code></td><td>—</td><td><span class="pill pill-missing">❌ não criado</span></td></tr>
+                <tr><td>Pedidos / OS</td><td><code>modules/pedidos/</code></td><td>—</td><td><span class="pill pill-missing">❌ não criado</span></td></tr>
+                <tr><td>Qualidade</td><td><code>modules/qualidade/</code></td><td>—</td><td><span class="pill pill-missing">❌ não criado</span></td></tr>
+                <tr><td>Suprimentos</td><td><code>modules/suprimentos/</code></td><td>—</td><td><span class="pill pill-missing">❌ não criado</span></td></tr>
+                <tr><td>Treinamento</td><td><code>modules/treinamento/</code></td><td>—</td><td><span class="pill pill-missing">❌ não criado</span></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section" id="nova-pagina">
+        <h2>➕ Como Criar uma Nova Página Pública</h2>
+        <h3>1. Copie o template</h3>
+        <div class="code-block">cp public/pages/_template.html public/pages/minha-pagina.html</div>
+        <h3>2. Estrutura mínima obrigatória</h3>
+        <div class="code-block">
+&lt;<span class="kw">div</span> id=<span class="str">"header"</span>&gt;&lt;/div&gt;    <span class="cm">&lt;!-- carregado pelo component.js --&gt;</span>
+
+&lt;<span class="kw">main</span> class=<span class="str">"container"</span>&gt;
+    <span class="cm">&lt;!-- conteúdo da página --&gt;</span>
+&lt;/<span class="kw">main</span>&gt;
+
+&lt;<span class="kw">div</span> id=<span class="str">"footer"</span>&gt;&lt;/div&gt;   <span class="cm">&lt;!-- carregado pelo component.js --&gt;</span>
+
+&lt;<span class="kw">script</span> src=<span class="str">"../assets/js/component.js"</span>&gt;&lt;/<span class="kw">script</span>&gt;
+        </div>
+        <h3>3. Adicione no header</h3>
+        <p>Edite <code>public/components/header.html</code> e adicione o link na tag <code>&lt;nav&gt;</code>.</p>
+    </section>
+
+    <section class="section" id="novo-modulo">
+        <h2>🔧 Como Criar um Novo Módulo ERP</h2>
+        <h3>1. Crie a pasta e arquivo</h3>
+        <div class="code-block">app/modules/nome-modulo/nome-modulo.html</div>
+        <h3>2. Importe o CSS global do app</h3>
+        <div class="code-block">&lt;<span class="kw">link</span> rel=<span class="str">"stylesheet"</span> href=<span class="str">"/app/assets/css/global.css"</span>&gt;</div>
+        <h3>3. Adicione o card no dashboard (app.html)</h3>
+        <div class="code-block">
+&lt;<span class="kw">div</span> class=<span class="str">"card"</span> onclick=<span class="str">"abrirModulo('nome-modulo')"</span>&gt;
+    &lt;<span class="kw">h3</span>&gt;Nome do Módulo&lt;/<span class="kw">h3</span>&gt;
+    &lt;<span class="kw">p</span>&gt;Descrição breve.&lt;/<span class="kw">p</span>&gt;
+&lt;/<span class="kw">div</span>&gt;
+
+<span class="cm">// app.js monta o caminho automaticamente:</span>
+<span class="cm">// /app/modules/nome-modulo/nome-modulo.html</span>
+        </div>
+    </section>
+
+    <section class="section" id="pendencias">
+        <h2>📋 Pendências</h2>
+        <table>
+            <thead><tr><th>Item</th><th>Tipo</th><th>Prioridade</th></tr></thead>
+            <tbody>
+                <tr><td>Migrar auth para <code>sessionStorage</code></td><td>Desafio da aula</td><td><span class="pill pill-ok">Alta</span></td></tr>
+                <tr><td>Criar <code>blog.html</code></td><td>Página pública</td><td><span class="pill pill-wip">Média</span></td></tr>
+                <tr><td>Criar <code>contato.html</code></td><td>Página pública</td><td><span class="pill pill-wip">Média</span></td></tr>
+                <tr><td>Implementar módulo Produção</td><td>Módulo ERP</td><td><span class="pill pill-wip">Média</span></td></tr>
+                <tr><td>Demais módulos ERP</td><td>Módulos ERP</td><td><span class="pill pill-missing">Baixa</span></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="doc-footer">Documentação técnica — ERP Industrial · Projeto Educacional · 2026</div>
+</main>
+
+<script>
+    const sections = document.querySelectorAll('.section');
+    const links = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+        links.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === '#' + current) l.classList.add('active'); });
+    });
+</script>
+</body>
+</html>

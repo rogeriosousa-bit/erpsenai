@@ -1,0 +1,600 @@
+/* =========================
+   RESET GLOBAL
+========================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+
+    background: #f0f4f8;
+
+    color: #1e293b;
+
+    transition:
+        background 0.4s,
+        color 0.4s;
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    background: #1e293b;
+
+    padding: 18px 30px;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.10);
+
+}
+
+
+/* GARANTE VISUAL */
+
+.header *{
+    color: white;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo h2{
+
+    margin: 0;
+
+    font-size: 1.6rem;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================
+   MENU
+========================= */
+
+.menu{
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+}
+
+
+/* LINKS MENU */
+
+.menu a{
+
+    text-decoration: none;
+
+    padding: 10px 14px;
+
+    background: #06b6d4;
+
+    border-radius: 8px;
+
+    white-space: nowrap;
+
+    transition: 0.3s;
+
+    font-size: 0.95rem;
+
+    font-weight: bold;
+
+}
+
+
+/* HOVER LINKS */
+
+.menu a:hover{
+
+    background: #0891b2;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* =========================
+   AÇÕES HEADER
+========================= */
+
+.acoes-header{
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+
+/* =========================
+   LOGIN / CADASTRO
+========================= */
+
+.auth{
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+/* BOTÕES */
+
+.auth a{
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+
+    font-weight: bold;
+
+}
+
+
+/* LOGIN */
+
+.btn-login{
+
+    background: #334155;
+
+    color: white;
+
+}
+
+
+.btn-login:hover{
+
+    background: #475569;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* CADASTRO */
+
+.btn-cadastro{
+
+    background: #22c55e;
+
+    color: white;
+
+}
+
+
+.btn-cadastro:hover{
+
+    background: #16a34a;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* =========================
+   SWITCH TEMA
+========================= */
+
+.switch-tema{
+
+    position: relative;
+
+    width: 60px;
+
+    height: 32px;
+
+    display: inline-block;
+
+}
+
+
+/* ESCONDE INPUT */
+
+.switch-tema input{
+
+    opacity: 0;
+
+    width: 0;
+
+    height: 0;
+
+}
+
+
+/* FUNDO SWITCH */
+
+.slider{
+
+    position: absolute;
+
+    cursor: pointer;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: linear-gradient(
+        135deg,
+        #1e293b,
+        #0f4c81
+    );
+
+    transition: 0.4s;
+
+    border-radius: 50px;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.15);
+
+}
+
+
+/* BOLINHA */
+
+.slider::before{
+
+    content: "🌙";
+
+    position: absolute;
+
+    height: 24px;
+    width: 24px;
+
+    left: 4px;
+    top: 4px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 0.8rem;
+
+    transition: 0.4s;
+
+}
+
+
+/* SWITCH ATIVO */
+
+.switch-tema input:checked + .slider{
+
+    background: linear-gradient(
+        135deg,
+        #06b6d4,
+        #0ea5e9
+    );
+
+}
+
+
+/* MOVE BOLINHA */
+
+.switch-tema input:checked + .slider::before{
+
+    transform: translateX(28px);
+
+    content: "☀️";
+
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main{
+
+    flex: 1;
+
+    width: 100%;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    background: #0f172a;
+
+    padding: 35px 30px;
+
+    margin-top: auto;
+
+}
+
+
+/* GARANTE VISUAL */
+
+.footer *{
+    color: white;
+}
+
+
+/* CONTEÚDO */
+
+.footer-content{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+}
+
+
+/* TÍTULOS */
+
+.footer h3{
+
+    margin-bottom: 12px;
+
+}
+
+
+/* LINKS */
+
+.footer a{
+
+    text-decoration: none;
+
+    margin-top: 8px;
+
+    display: block;
+
+    color: #cbd5e1;
+
+    transition: 0.3s;
+
+}
+
+
+.footer a:hover{
+
+    color: white;
+
+    transform: translateX(3px);
+
+}
+
+
+/* COPYRIGHT */
+
+.copy{
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    font-size: 14px;
+
+    opacity: 0.8;
+
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark{
+
+    background: #0f172a;
+
+    color: white;
+
+}
+
+
+/* HEADER */
+
+body.dark .header{
+
+    background: #020617;
+
+}
+
+
+/* FOOTER */
+
+body.dark .footer{
+
+    background: #000814;
+
+}
+
+
+/* MENU */
+
+body.dark .menu a{
+
+    background: #0f4c81;
+
+}
+
+
+body.dark .menu a:hover{
+
+    background: #0369a1;
+
+}
+
+
+/* BOTÕES */
+
+body.dark .btn-login{
+
+    background: #475569;
+
+}
+
+
+body.dark .btn-cadastro{
+
+    background: #16a34a;
+
+}
+
+
+/* CARDS E SEÇÕES */
+
+body.dark .card,
+body.dark .hero-card,
+body.dark .info-card,
+body.dark .flip-front,
+body.dark .flip-back,
+body.dark .missao-section,
+body.dark .mini-card{
+
+    background: #1e293b !important;
+
+    color: white !important;
+
+}
+
+
+/* TEXTOS */
+
+body.dark p,
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark span{
+
+    color: white;
+
+}
+
+
+/* LINKS FOOTER */
+
+body.dark .footer a{
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width: 900px){
+
+    .header{
+
+        flex-direction: column;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
+    .menu{
+
+        justify-content: center;
+
+    }
+
+    .acoes-header{
+
+        justify-content: center;
+
+    }
+
+}
+
+
+@media(max-width: 600px){
+
+    .menu{
+
+        gap: 8px;
+
+    }
+
+    .menu a{
+
+        font-size: 0.85rem;
+
+        padding: 8px 10px;
+
+    }
+
+    .auth{
+
+        flex-direction: column;
+
+        width: 100%;
+
+    }
+
+    .auth a{
+
+        text-align: center;
+
+    }
+
+}

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo</title>
+
+    <!-- CSS GLOBAL ORIGINAL -->
+    <link rel="stylesheet" href="../assets/css/layout.css">
+
+    <!-- CSS ORIGINAL MANTIDO -->
+    <link rel="stylesheet" href="../assets/css/index.css">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background: #f0f4f8;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+
+        .hero{
+            min-height: calc(100vh - 160px);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* CÍRCULOS DECORATIVOS */
+
+        .hero::before{
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: rgba(15, 76, 129, 0.08);
+            border-radius: 50%;
+            top: -120px;
+            left: -120px;
+            animation: flutuar 6s ease-in-out infinite;
+        }
+
+        .hero::after{
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(6, 182, 212, 0.08);
+            border-radius: 50%;
+            bottom: -120px;
+            right: -80px;
+            animation: flutuar 7s ease-in-out infinite;
+        }
+
+        /* CONTAINER */
+
+        .container{
+            width: 100%;
+            max-width: 1200px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+
+            align-items: center;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        /* TEXTO */
+
+        .hero-texto{
+            animation: aparecer 1s ease;
+        }
+
+        .tag{
+            display: inline-block;
+            background: rgba(6,182,212,0.12);
+            color: #0f4c81;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero-texto h1{
+            font-size: 3.2rem;
+            color: #1e293b;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-texto h1 span{
+            color: #0f4c81;
+        }
+
+        .hero-texto p{
+            color: #64748b;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            max-width: 540px;
+        }
+
+        /* BOTÕES */
+
+        .botoes{
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn{
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-principal{
+            background: linear-gradient(135deg, #1e293b, #0f4c81);
+            color: white;
+            box-shadow: 0 8px 18px rgba(15,76,129,0.25);
+        }
+
+        .btn-principal:hover{
+            transform: translateY(-4px);
+        }
+
+        .btn-secundario{
+            border: 2px solid #0f4c81;
+            color: #0f4c81;
+            background: white;
+        }
+
+        .btn-secundario:hover{
+            background: #0f4c81;
+            color: white;
+        }
+
+        /* CARD PRINCIPAL */
+
+        .hero-card{
+            background: white;
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+
+            position: relative;
+
+            animation: subir 1.2s ease;
+        }
+
+        .painel-topo{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .bolinhas{
+            display: flex;
+            gap: 8px;
+        }
+
+        .bolinhas span{
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+
+        .status{
+            color: #16a34a;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* MÉTRICAS */
+
+        .metricas{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .metrica{
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .metrica:hover{
+            transform: translateY(-5px);
+        }
+
+        .metrica h3{
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .metrica .numero{
+            font-size: 2rem;
+            color: #0f4c81;
+            font-weight: bold;
+        }
+
+        /* BARRAS */
+
+        .barra-area{
+            margin-top: 25px;
+        }
+
+        .barra-item{
+            margin-bottom: 18px;
+        }
+
+        .barra-topo{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .barra{
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .barra-progresso{
+            height: 100%;
+            width: 0%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #06b6d4, #0f4c81);
+            transition: 2s;
+        }
+
+        /* MINI CARDS */
+
+        .mini-cards{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .mini-card{
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .mini-card:hover{
+            transform: scale(1.05);
+            background: #eef6fb;
+        }
+
+        .mini-card .icone{
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .mini-card h4{
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .mini-card p{
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* ANIMAÇÕES */
+
+        @keyframes aparecer{
+            from{
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            to{
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes subir{
+            from{
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes flutuar{
+
+            0%{
+                transform: translateY(0px);
+            }
+
+            50%{
+                transform: translateY(20px);
+            }
+
+            100%{
+                transform: translateY(0px);
+            }
+
+        }
+
+        /* RESPONSIVO */
+
+        @media(max-width: 900px){
+
+            .container{
+                grid-template-columns: 1fr;
+            }
+
+            .hero-texto{
+                text-align: center;
+            }
+
+            .hero-texto p{
+                margin: auto auto 30px;
+            }
+
+            .botoes{
+                justify-content: center;
+            }
+
+            .hero-texto h1{
+                font-size: 2.5rem;
+            }
+        }
+
+        @media(max-width: 600px){
+
+            .hero-texto h1{
+                font-size: 2rem;
+            }
+
+            .metricas{
+                grid-template-columns: 1fr;
+            }
+
+            .mini-cards{
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER ORIGINAL -->
+    <div id="header"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="container">
+
+            <!-- TEXTO -->
+            <div class="hero-texto">
+
+                <div class="tag">
+                    Sistema ERP Industrial
+                </div>
+
+                <h1>
+                    Gestão Industrial
+                    <span>Moderna</span>
+                    e Inteligente
+                </h1>
+
+                <p>
+                    Controle produção, estoque, RH, financeiro e indicadores
+                    em uma única plataforma integrada, moderna e segura.
+                </p>
+
+                <div class="botoes">
+
+                    <a href="../pages/login.html" class="btn btn-principal">
+                        Entrar no Sistema
+                    </a>
+
+                    <a href="../pages/sobre.html" class="btn btn-secundario">
+                        Saiba Mais
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="hero-card">
+
+                <div class="painel-topo">
+
+                    <div class="bolinhas">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="status">
+                        ● Sistema Online
+                    </div>
+
+                </div>
+
+                <!-- MÉTRICAS -->
+                <div class="metricas">
+
+                    <div class="metrica">
+                        <h3>Produção</h3>
+                        <div class="numero contador" data-target="1280">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="metrica">
+                        <h3>Pedidos</h3>
+                        <div class="numero contador" data-target="342">
+                            0
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- BARRAS -->
+                <div class="barra-area">
+
+                    <div class="barra-item">
+
+                        <div class="barra-topo">
+                            <span>Eficiência</span>
+                            <span>92%</span>
+                        </div>
+
+                        <div class="barra">
+                            <div class="barra-progresso" data-width="92%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="barra-item">
+
+                        <div class="barra-topo">
+                            <span>Produção</span>
+                            <span>78%</span>
+                        </div>
+
+                        <div class="barra">
+                            <div class="barra-progresso" data-width="78%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="barra-item">
+
+                        <div class="barra-topo">
+                            <span>Estoque</span>
+                            <span>65%</span>
+                        </div>
+
+                        <div class="barra">
+                            <div class="barra-progresso" data-width="65%"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- MINI CARDS -->
+                <div class="mini-cards">
+
+                    <div class="mini-card">
+                        <div class="icone">📦</div>
+                        <h4>Estoque</h4>
+                        <p>Controle inteligente</p>
+                    </div>
+
+                    <div class="mini-card">
+                        <div class="icone">🏭</div>
+                        <h4>Produção</h4>
+                        <p>Monitoramento em tempo real</p>
+                    </div>
+
+                    <div class="mini-card">
+                        <div class="icone">📊</div>
+                        <h4>Relatórios</h4>
+                        <p>Análises estratégicas</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER ORIGINAL -->
+    <div id="footer"></div>
+
+    <!-- JS ORIGINAL MANTIDO -->
+    <script src="../assets/js/component.js"></script>
+
+    <script>
+
+        //////////////////////////////////////////
+        // CONTADORES
+        //////////////////////////////////////////
+
+        const contadores = document.querySelectorAll(".contador");
+
+        contadores.forEach(function(contador){
+
+            const alvo = Number(contador.getAttribute("data-target"));
+
+            let atual = 0;
+
+            const incremento = alvo / 100;
+
+            function atualizar(){
+
+                atual += incremento;
+
+                if(atual < alvo){
+
+                    contador.innerText = Math.floor(atual);
+
+                    requestAnimationFrame(atualizar);
+
+                }else{
+
+                    contador.innerText = alvo;
+
+                }
+
+            }
+
+            atualizar();
+
+        });
+
+
+        //////////////////////////////////////////
+        // ANIMAÇÃO DAS BARRAS
+        //////////////////////////////////////////
+
+        const barras = document.querySelectorAll(".barra-progresso");
+
+        setTimeout(function(){
+
+            barras.forEach(function(barra){
+
+                barra.style.width =
+                    barra.getAttribute("data-width");
+
+            });
+
+        }, 500);
+
+
+        //////////////////////////////////////////
+        // EFEITO 3D NO CARD
+        //////////////////////////////////////////
+
+        const card = document.querySelector(".hero-card");
+
+        card.addEventListener("mousemove", function(event){
+
+            const rect = card.getBoundingClientRect();
+
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            const rotateY = ((x / rect.width) - 0.5) * 10;
+            const rotateX = ((y / rect.height) - 0.5) * -10;
+
+            card.style.transform =
+                "rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg)";
+
+        });
+
+        card.addEventListener("mouseleave", function(){
+
+            card.style.transform =
+                "rotateX(0deg) rotateY(0deg)";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

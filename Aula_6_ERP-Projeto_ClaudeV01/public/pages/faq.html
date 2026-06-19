@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - ERP Industrial</title>
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <style>
+        body{background:#f0f4f8}main{padding:40px 20px}.page-container{max-width:760px;margin:0 auto}
+        .page-title{text-align:center;margin-bottom:40px}.page-title h1{font-size:2.2rem;color:#1e293b;margin-bottom:8px}.page-title p{color:#64748b}
+        .faq-item{background:white;border-radius:10px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden}
+        .faq-pergunta{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;font-weight:600;color:#1e293b;gap:12px}
+        .faq-pergunta:hover{background:#f8fafc}.faq-icone{font-size:1.2rem;transition:transform .2s;flex-shrink:0}
+        .faq-resposta{display:none;padding:0 24px 20px;color:#64748b;font-size:.95rem;line-height:1.7;border-top:1px solid #f1f5f9}
+        .faq-item.aberto .faq-resposta{display:block}.faq-item.aberto .faq-icone{transform:rotate(45deg)}.faq-item.aberto .faq-pergunta{background:#f8fafc}
+        .cta-faq{background:linear-gradient(135deg,#1e293b,#0f4c81);border-radius:12px;padding:36px;text-align:center;color:white;margin-top:36px}
+        .cta-faq h3{margin:0 0 10px;font-size:1.3rem}.cta-faq p{margin:0 0 20px;opacity:.8}
+        .btn-contato{display:inline-block;background:#06b6d4;color:white;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600}
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <main><div class="page-container">
+        <div class="page-title"><h1>Perguntas Frequentes</h1><p>Tire suas dúvidas sobre o ERP Industrial.</p></div>
+        <div class="faq-item"><div class="faq-pergunta" onclick="toggleFaq(this)">O sistema funciona na nuvem ou precisa instalar?<span class="faq-icone">+</span></div><div class="faq-resposta">O ERP Industrial é 100% em nuvem (SaaS). Basta um navegador atualizado e conexão com a internet. Funciona em computadores, tablets e smartphones.</div></div>
+        <div class="faq-item"><div class="faq-pergunta" onclick="toggleFaq(this)">Quantos usuários posso cadastrar?<span class="faq-icone">+</span></div><div class="faq-resposta">Depende do plano: Starter até 5, Profissional até 20, Enterprise ilimitado. Cada usuário pode ter perfis de acesso diferentes.</div></div>
+        <div class="faq-item"><div class="faq-pergunta" onclick="toggleFaq(this)">Meus dados ficam seguros?<span class="faq-icone">+</span></div><div class="faq-resposta">Sim. Utilizamos criptografia TLS, backups automáticos diários e infraestrutura em data centers certificados ISO 27001. Seus dados pertencem exclusivamente à sua empresa.</div></div>
+        <div class="faq-item"><div class="faq-pergunta" onclick="toggleFaq(this)">Como funciona a implantação?<span class="faq-icone">+</span></div><div class="faq-resposta">Após a contratação, nossa equipe agenda um kickoff. A implantação média leva 72 horas úteis. Oferecemos treinamento online e acompanhamos os primeiros 30 dias.</div></div>
+        <div class="faq-item"><div class="faq-pergunta" onclick="toggleFaq(this)">Posso cancelar a qualquer momento?<span class="faq-icone">+</span></div><div class="faq-resposta">Sim. Não há fidelidade nos planos mensais. Em caso de cancelamento, você recebe todos os seus dados exportados em formatos abertos (CSV, JSON).</div></div>
+        <div class="faq-item"><div class="faq-pergunta" onclick="toggleFaq(this)">Posso testar antes de assinar?<span class="faq-icone">+</span></div><div class="faq-resposta">Sim! Todos os planos têm 14 dias de teste gratuito sem necessidade de cartão de crédito.</div></div>
+        <div class="cta-faq"><h3>Ainda tem dúvidas?</h3><p>Nossa equipe está pronta para atender você de segunda a sexta, das 8h às 18h.</p><a href="contato.html" class="btn-contato">Falar com Suporte</a></div>
+    </div></main>
+    <div id="footer"></div>
+    <script src="../assets/js/component.js"></script>
+    <script>function toggleFaq(el){el.parentElement.classList.toggle('aberto');}</script>
+</body>
+</html>

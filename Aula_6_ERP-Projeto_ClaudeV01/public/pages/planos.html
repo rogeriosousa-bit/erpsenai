@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planos - ERP Industrial</title>
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <style>
+        body{background:#f0f4f8}main{padding:40px 20px}.page-container{max-width:1000px;margin:0 auto}
+        .page-title{text-align:center;margin-bottom:40px}.page-title h1{font-size:2.2rem;color:#1e293b;margin-bottom:8px}.page-title p{color:#64748b}
+        .planos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start}
+        .plano-card{background:white;border-radius:16px;padding:36px 28px;box-shadow:0 4px 12px rgba(0,0,0,0.08);text-align:center;position:relative}
+        .plano-card.destaque{background:linear-gradient(135deg,#1e293b,#0f4c81);color:white;transform:scale(1.03);box-shadow:0 8px 28px rgba(15,76,129,0.35)}
+        .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#06b6d4;color:white;font-size:.75rem;font-weight:700;padding:4px 16px;border-radius:20px;white-space:nowrap}
+        .plano-nome{font-size:1.1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+        .plano-card.destaque .plano-nome{color:#06b6d4}
+        .plano-preco{font-size:2.8rem;font-weight:800;color:#1e293b}.plano-card.destaque .plano-preco{color:white}
+        .plano-preco span{font-size:1rem;font-weight:400;color:#64748b}.plano-card.destaque .plano-preco span{color:rgba(255,255,255,0.7)}
+        .plano-desc{color:#64748b;font-size:.9rem;margin:12px 0 24px}.plano-card.destaque .plano-desc{color:rgba(255,255,255,0.75)}
+        .plano-features{list-style:none;padding:0;margin:0 0 28px;text-align:left}
+        .plano-features li{padding:8px 0;font-size:.9rem;color:#374151;border-bottom:1px solid #f1f5f9;display:flex;gap:8px;align-items:center}
+        .plano-card.destaque .plano-features li{color:rgba(255,255,255,0.9);border-bottom-color:rgba(255,255,255,0.1)}
+        .plano-features li::before{content:"✓";color:#22c55e;font-weight:700}.plano-features li.nao::before{content:"✗";color:#ef4444}
+        .btn-plano{display:block;background:#1e293b;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s}
+        .btn-plano:hover{background:#334155}.plano-card.destaque .btn-plano{background:#06b6d4}.plano-card.destaque .btn-plano:hover{background:#0891b2}
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <main><div class="page-container">
+        <div class="page-title"><h1>Escolha seu Plano</h1><p>Soluções para indústrias de todos os portes. Sem taxa de adesão.</p></div>
+        <div class="planos-grid">
+            <div class="plano-card">
+                <div class="plano-nome">Starter</div><div class="plano-preco">R$ 299<span>/mês</span></div>
+                <div class="plano-desc">Ideal para pequenas indústrias em início de digitalização.</div>
+                <ul class="plano-features"><li>Até 5 usuários</li><li>Módulo de Estoque</li><li>Módulo de Ordens de Serviço</li><li>Suporte por email</li><li class="nao">Módulo de RH</li><li class="nao">API de integração</li></ul>
+                <a href="login.html" class="btn-plano">Começar Grátis</a>
+            </div>
+            <div class="plano-card destaque">
+                <div class="badge">⭐ Mais Popular</div>
+                <div class="plano-nome">Profissional</div><div class="plano-preco">R$ 799<span>/mês</span></div>
+                <div class="plano-desc">Para indústrias em crescimento que precisam de mais controle.</div>
+                <ul class="plano-features"><li>Até 20 usuários</li><li>Todos os módulos</li><li>Módulo de RH & Ponto</li><li>Suporte prioritário</li><li>Relatórios avançados</li><li class="nao">API de integração</li></ul>
+                <a href="login.html" class="btn-plano">Assinar Agora</a>
+            </div>
+            <div class="plano-card">
+                <div class="plano-nome">Enterprise</div><div class="plano-preco">Custom</div>
+                <div class="plano-desc">Para grandes indústrias com necessidades personalizadas.</div>
+                <ul class="plano-features"><li>Usuários ilimitados</li><li>Todos os módulos</li><li>API de integração</li><li>Suporte 24/7 dedicado</li><li>Implantação assistida</li><li>SLA garantido</li></ul>
+                <a href="contato.html" class="btn-plano">Falar com Vendas</a>
+            </div>
+        </div>
+    </div></main>
+    <div id="footer"></div>
+    <script src="../assets/js/component.js"></script>
+</body>
+</html>

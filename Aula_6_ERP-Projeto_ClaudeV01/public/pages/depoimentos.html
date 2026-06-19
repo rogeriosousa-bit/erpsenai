@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depoimentos - ERP Industrial</title>
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <style>
+        body{background:#f0f4f8}main{padding:40px 20px}.page-container{max-width:1000px;margin:0 auto}
+        .page-title{text-align:center;margin-bottom:40px}.page-title h1{font-size:2.2rem;color:#1e293b;margin-bottom:8px}.page-title p{color:#64748b}
+        .depoimentos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:40px}
+        .depoimento-card{background:white;border-radius:12px;padding:28px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+        .estrelas{color:#f59e0b;font-size:1.1rem;margin-bottom:12px}
+        .depoimento-texto{color:#374151;font-size:.95rem;line-height:1.7;margin-bottom:20px;font-style:italic}
+        .depoimento-texto::before{content:"\201C";font-size:2rem;color:#06b6d4;line-height:0;vertical-align:-0.4em;margin-right:4px}
+        .autor{display:flex;align-items:center;gap:12px}
+        .autor-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#1e293b);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+        .autor-info strong{display:block;color:#1e293b;font-size:.95rem}.autor-info span{color:#64748b;font-size:.82rem}
+        .stats-bar{background:linear-gradient(135deg,#1e293b,#0f4c81);border-radius:12px;padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;text-align:center;color:white}
+        .stat-item .numero{font-size:2.2rem;font-weight:800;color:#06b6d4}.stat-item p{margin:4px 0 0;font-size:.9rem;opacity:.8}
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <main><div class="page-container">
+        <div class="page-title"><h1>O que nossos clientes dizem</h1><p>Histórias reais de indústrias que transformaram sua gestão.</p></div>
+        <div class="depoimentos-grid">
+            <div class="depoimento-card"><div class="estrelas">★★★★★</div><p class="depoimento-texto">Reduzimos em 40% o tempo de abertura de ordens de serviço. O módulo de manutenção é simplesmente excepcional.</p><div class="autor"><div class="autor-avatar">RC</div><div class="autor-info"><strong>Ricardo Campos</strong><span>Gerente Industrial · Metalúrgica Campos</span></div></div></div>
+            <div class="depoimento-card"><div class="estrelas">★★★★★</div><p class="depoimento-texto">Finalmente temos visibilidade real do nosso estoque. Antes perdíamos peças sem saber. Agora tudo é rastreado automaticamente.</p><div class="autor"><div class="autor-avatar">PA</div><div class="autor-info"><strong>Paula Andrade</strong><span>Diretora de Operações · IndPack</span></div></div></div>
+            <div class="depoimento-card"><div class="estrelas">★★★★☆</div><p class="depoimento-texto">A implantação foi tranquila e o suporte acompanhou cada etapa. Em 3 meses já tínhamos todos os módulos rodando.</p><div class="autor"><div class="autor-avatar">FM</div><div class="autor-info"><strong>Felipe Moura</strong><span>TI · Grupo Moura Alimentos</span></div></div></div>
+            <div class="depoimento-card"><div class="estrelas">★★★★★</div><p class="depoimento-texto">O controle de ponto digital economizou horas de trabalho manual no RH. Os relatórios são claros e fáceis de exportar.</p><div class="autor"><div class="autor-avatar">LT</div><div class="autor-info"><strong>Letícia Torres</strong><span>Analista de RH · Plásticos Torres</span></div></div></div>
+            <div class="depoimento-card"><div class="estrelas">★★★★★</div><p class="depoimento-texto">Integrar suprimentos com o estoque foi um divisor de águas. Os pedidos de compra são disparados automaticamente.</p><div class="autor"><div class="autor-avatar">MG</div><div class="autor-info"><strong>Marcos Garcia</strong><span>Compras · Eletro Industrial MG</span></div></div></div>
+            <div class="depoimento-card"><div class="estrelas">★★★★★</div><p class="depoimento-texto">O dashboard da linha de produção em tempo real nos deu uma visão que nunca tivemos antes. Identificamos gargalos caros.</p><div class="autor"><div class="autor-avatar">CS</div><div class="autor-info"><strong>Carla Souza</strong><span>PCP · AutoPeças Souza</span></div></div></div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item"><div class="numero">4.9/5</div><p>Nota média de satisfação</p></div>
+            <div class="stat-item"><div class="numero">+500</div><p>Indústrias atendidas</p></div>
+            <div class="stat-item"><div class="numero">98%</div><p>Taxa de renovação</p></div>
+            <div class="stat-item"><div class="numero">72h</div><p>Tempo médio de implantação</p></div>
+        </div>
+    </div></main>
+    <div id="footer"></div>
+    <script src="../assets/js/component.js"></script>
+</body>
+</html>

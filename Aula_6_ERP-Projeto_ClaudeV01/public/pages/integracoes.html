@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrações - ERP Industrial</title>
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <style>
+        body{background:#f0f4f8}main{padding:40px 20px}.page-container{max-width:960px;margin:0 auto}
+        .page-title{text-align:center;margin-bottom:40px}.page-title h1{font-size:2.2rem;color:#1e293b;margin-bottom:8px}.page-title p{color:#64748b}
+        .integracoes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:40px}
+        .integracao-card{background:white;border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.08);text-align:center;transition:transform .2s}
+        .integracao-card:hover{transform:translateY(-4px)}.integracao-icon{font-size:2.5rem;margin-bottom:10px}
+        .integracao-card h3{margin:0 0 6px;color:#1e293b;font-size:1rem}.integracao-card p{margin:0;color:#64748b;font-size:.82rem}
+        .tag{display:inline-block;margin-top:10px;font-size:.72rem;padding:2px 10px;border-radius:20px;font-weight:600}
+        .tag.disponivel{background:#dcfce7;color:#166534}.tag.em-breve{background:#fef3c7;color:#92400e}
+        .api-section{background:#1e293b;color:white;border-radius:16px;padding:40px;text-align:center}
+        .api-section h2{font-size:1.6rem;margin-bottom:12px}.api-section p{color:rgba(255,255,255,.75);margin-bottom:24px}
+        .code-block{background:#0f172a;border-radius:8px;padding:20px;text-align:left;font-family:monospace;font-size:.85rem;color:#06b6d4;margin-bottom:24px}
+        .btn-api{display:inline-block;background:#06b6d4;color:white;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600}
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <main><div class="page-container">
+        <div class="page-title"><h1>Integrações</h1><p>Conecte o ERP Industrial com as ferramentas que sua empresa já utiliza.</p></div>
+        <div class="integracoes-grid">
+            <div class="integracao-card"><div class="integracao-icon">📊</div><h3>Excel / Google Sheets</h3><p>Exporte dados para planilhas</p><span class="tag disponivel">Disponível</span></div>
+            <div class="integracao-card"><div class="integracao-icon">📧</div><h3>E-mail (SMTP)</h3><p>Notificações e alertas</p><span class="tag disponivel">Disponível</span></div>
+            <div class="integracao-card"><div class="integracao-icon">💬</div><h3>WhatsApp Business</h3><p>Alertas via mensagem</p><span class="tag disponivel">Disponível</span></div>
+            <div class="integracao-card"><div class="integracao-icon">🏦</div><h3>NFe / SEFAZ</h3><p>Emissão de notas fiscais</p><span class="tag disponivel">Disponível</span></div>
+            <div class="integracao-card"><div class="integracao-icon">💳</div><h3>Sistemas Bancários</h3><p>Conciliação financeira</p><span class="tag disponivel">Disponível</span></div>
+            <div class="integracao-card"><div class="integracao-icon">🤖</div><h3>Automação Industrial</h3><p>CLPs e sensores IoT</p><span class="tag em-breve">Em Breve</span></div>
+            <div class="integracao-card"><div class="integracao-icon">📍</div><h3>ViaCEP</h3><p>Busca de endereço por CEP</p><span class="tag disponivel">Disponível</span></div>
+            <div class="integracao-card"><div class="integracao-icon">🗂️</div><h3>Contabilidade</h3><p>Integração contábil</p><span class="tag disponivel">Disponível</span></div>
+        </div>
+        <div class="api-section">
+            <h2>🔌 API REST Aberta</h2>
+            <p>Integre qualquer sistema externo com nossa API documentada. Disponível nos planos Enterprise.</p>
+            <div class="code-block">GET /api/v1/estoque/produtos<br>POST /api/v1/ordens/criar<br>GET /api/v1/producao/status<br><span style="color:#94a3b8">Authorization: Bearer {seu_token}</span></div>
+            <a href="contato.html" class="btn-api">Solicitar Acesso à API</a>
+        </div>
+    </div></main>
+    <div id="footer"></div>
+    <script src="../assets/js/component.js"></script>
+</body>
+</html>

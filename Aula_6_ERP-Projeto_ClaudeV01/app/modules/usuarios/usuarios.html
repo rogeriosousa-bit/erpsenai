@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.G.U. - Sistema de Gestão de Usuários</title>
+
+    <link rel="stylesheet" href="/app/assets/css/global.css">
+
+    <style>
+        .header-modulo {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #9b59b6;
+        }
+
+        .btn-voltar {
+            background: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        nav {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            padding: 0 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-editar {
+            background-color: #f39c12;
+        }
+
+        .btn-excluir {
+            background-color: #c0392b;
+        }
+
+        .mensagem {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-modulo">
+        <div>
+            <small>Módulo Administrativo</small>
+            <h2 style="margin:0;">👥 Gestão de Usuários</h2>
+        </div>
+
+        <button class="btn-voltar"
+                onclick="window.location.href='/app/app.html'">
+            ← Voltar ao Menu
+        </button>
+    </header>
+
+    <nav>
+        <button onclick="trocarTela('cadastro')">
+            ➕ Novo Usuário
+        </button>
+
+        <button onclick="trocarTela('usuarios')">
+            📋 Usuários Cadastrados
+        </button>
+    </nav>
+
+    <!-- TELA DE CADASTRO -->
+
+    <div id="tela-cadastro" class="container">
+
+        <h1>Cadastro de Usuários</h1>
+
+        <div class="card">
+
+            <input
+                type="email"
+                id="emailUsuario"
+                placeholder="E-mail">
+
+            <input
+                type="password"
+                id="senhaUsuario"
+                placeholder="Senha">
+
+            <button id="btnSalvarUsuario">
+                Salvar Usuário
+            </button>
+
+            <p id="mensagem" class="mensagem"></p>
+
+        </div>
+
+    </div>
+
+    <!-- TELA DE LISTAGEM -->
+
+    <div
+        id="tela-usuarios"
+        class="container"
+        style="display:none;">
+
+        <h1>Usuários Cadastrados</h1>
+
+        <div class="card">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>E-mail</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="corpoTabelaUsuarios">
+
+                    <!-- JS irá preencher -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="/app/assets/js/usuarios.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Funcionalidades - ERP Industrial
+    </title>
+
+    <link rel="stylesheet"
+        href="../assets/css/layout.css">
+
+    <style>
+        body {
+            background: var(--bg);
+            transition: 0.3s;
+        }
+
+        main {
+            padding: 40px 20px;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* =========================
+           TÍTULO
+        ========================= */
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* =========================
+           GRID
+        ========================= */
+
+        .modulos-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit,
+                    minmax(280px, 1fr));
+
+            gap: 25px;
+        }
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .modulo-card {
+
+            background: var(--card);
+
+            border-radius: 16px;
+
+            padding: 28px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s,
+                border 0.3s;
+
+            border: 2px solid transparent;
+
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.08);
+
+            cursor: pointer;
+        }
+
+        /* brilho animado */
+        .modulo-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -100%;
+            left: -100%;
+
+            width: 200%;
+            height: 200%;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    transparent,
+                    rgba(255,255,255,0.15),
+                    transparent
+                );
+
+            transform: rotate(25deg);
+
+            transition: 0.7s;
+        }
+
+        .modulo-card:hover::before {
+
+            top: 100%;
+            left: 100%;
+        }
+
+        /* hover */
+
+        .modulo-card:hover {
+
+            transform:
+                translateY(-8px)
+                scale(1.02);
+
+            box-shadow:
+                0 10px 24px rgba(0,0,0,0.15);
+
+            border-color: #06b6d4;
+        }
+
+        /* card ativo */
+
+        .modulo-card.ativo {
+
+            border-color: #22c55e;
+
+            transform: scale(1.03);
+        }
+
+        /* ÍCONE */
+
+        .icon {
+
+            font-size: 2.8rem;
+
+            margin-bottom: 16px;
+
+            transition: transform 0.3s;
+        }
+
+        .modulo-card:hover .icon {
+
+            transform:
+                rotate(-8deg)
+                scale(1.1);
+        }
+
+        /* TEXTOS */
+
+        .modulo-card h3 {
+
+            margin: 0 0 10px;
+
+            color: var(--text);
+
+            font-size: 1.3rem;
+        }
+
+        .modulo-card p {
+
+            color: var(--text-light);
+
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+        }
+
+        .modulo-card ul {
+
+            margin: 0;
+
+            padding-left: 18px;
+
+            color: var(--text-light);
+
+            line-height: 1.9;
+        }
+
+        /* BOTÃO */
+
+        .btn-demo {
+
+            margin-top: 20px;
+
+            width: 100%;
+
+            border: none;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #06b6d4;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn-demo:hover {
+
+            background: #0891b2;
+        }
+
+        /* TEXTO INTERAÇÃO */
+
+        .mensagem {
+
+            margin-top: 15px;
+
+            font-size: 0.9rem;
+
+            color: #22c55e;
+
+            font-weight: bold;
+
+            display: none;
+        }
+
+        .mensagem.show {
+
+            display: block;
+
+            animation: aparecer 0.4s;
+        }
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <!-- CONTEÚDO -->
+    <main>
+
+        <div class="page-container">
+
+            <!-- TÍTULO -->
+            <div class="page-title">
+
+                <h1>
+                    Funcionalidades
+                </h1>
+
+                <p>
+                    Conheça todos os módulos
+                    disponíveis para transformar
+                    a gestão da sua indústria.
+                </p>
+
+            </div>
+
+            <!-- GRID -->
+            <div class="modulos-grid">
+
+                <!-- 1 -->
+                <div class="modulo-card">
+
+                    <div class="icon">📦</div>
+
+                    <h3>
+                        Gestão de Inventário
+                    </h3>
+
+                    <p>
+                        Controle completo de entrada
+                        e saída de materiais.
+                    </p>
+
+                    <ul>
+                        <li>Cadastro de produtos</li>
+                        <li>Estoque mínimo</li>
+                        <li>Histórico de movimentações</li>
+                        <li>Alertas automáticos</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+                <!-- 2 -->
+                <div class="modulo-card">
+
+                    <div class="icon">🔧</div>
+
+                    <h3>
+                        Manutenção Ativa
+                    </h3>
+
+                    <p>
+                        Gerencie ordens de manutenção
+                        corretiva e preventiva.
+                    </p>
+
+                    <ul>
+                        <li>Ordens de serviço</li>
+                        <li>Preventivas</li>
+                        <li>Histórico de máquinas</li>
+                        <li>Controle de peças</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+                <!-- 3 -->
+                <div class="modulo-card">
+
+                    <div class="icon">👥</div>
+
+                    <h3>
+                        RH & Ponto Digital
+                    </h3>
+
+                    <p>
+                        Gestão de colaboradores
+                        e jornadas.
+                    </p>
+
+                    <ul>
+                        <li>Ponto eletrônico</li>
+                        <li>Banco de horas</li>
+                        <li>Relatórios</li>
+                        <li>Frequência</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+                <!-- 4 -->
+                <div class="modulo-card">
+
+                    <div class="icon">📋</div>
+
+                    <h3>
+                        Ordens de Serviço
+                    </h3>
+
+                    <p>
+                        Criação e acompanhamento
+                        da produção.
+                    </p>
+
+                    <ul>
+                        <li>Pedidos</li>
+                        <li>Status em tempo real</li>
+                        <li>Priorização</li>
+                        <li>Integração estoque</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+                <!-- 5 -->
+                <div class="modulo-card">
+
+                    <div class="icon">✅</div>
+
+                    <h3>
+                        Controle de Qualidade
+                    </h3>
+
+                    <p>
+                        Inspeções e indicadores
+                        de conformidade.
+                    </p>
+
+                    <ul>
+                        <li>Checklists</li>
+                        <li>Não conformidades</li>
+                        <li>Laudos</li>
+                        <li>Indicadores</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+                <!-- 6 -->
+                <div class="modulo-card">
+
+                    <div class="icon">🛒</div>
+
+                    <h3>
+                        Suprimentos
+                    </h3>
+
+                    <p>
+                        Compras e fornecedores
+                        integrados com API.
+                    </p>
+
+                    <ul>
+                        <li>Fornecedores</li>
+                        <li>Busca CEP API</li>
+                        <li>Cotações</li>
+                        <li>Histórico preços</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+                <!-- 7 -->
+                <div class="modulo-card">
+
+                    <div class="icon">⚙️</div>
+
+                    <h3>
+                        Linha de Produção
+                    </h3>
+
+                    <p>
+                        Monitoramento industrial
+                        em tempo real.
+                    </p>
+
+                    <ul>
+                        <li>OEE em tempo real</li>
+                        <li>Planejamento</li>
+                        <li>Controle de paradas</li>
+                        <li>Dashboard</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+                <!-- 8 -->
+                <div class="modulo-card">
+
+                    <div class="icon">🎓</div>
+
+                    <h3>
+                        Portal de Treinamentos
+                    </h3>
+
+                    <p>
+                        Cursos internos e trilhas
+                        de aprendizado.
+                    </p>
+
+                    <ul>
+                        <li>Cursos online</li>
+                        <li>Certificados</li>
+                        <li>Trilhas</li>
+                        <li>Avaliações</li>
+                    </ul>
+
+                    <button class="btn-demo">
+                        Testar módulo
+                    </button>
+
+                    <div class="mensagem">
+                        ✔ Simulação iniciada!
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS COMPONENTES -->
+    <script src="../assets/js/component.js"></script>
+
+    <!-- JS INTERAÇÃO -->
+    <script>
+
+        //////////////////////////////////////
+        // BOTÕES DOS MÓDULOS
+        //////////////////////////////////////
+
+        const botoes =
+            document.querySelectorAll(".btn-demo");
+
+        botoes.forEach((botao) => {
+
+            botao.addEventListener(
+                "click",
+                () => {
+
+                    //////////////////////////////////////
+                    // CARD
+                    //////////////////////////////////////
+
+                    const card =
+                        botao.parentElement;
+
+                    //////////////////////////////////////
+                    // MENSAGEM
+                    //////////////////////////////////////
+
+                    const mensagem =
+                        card.querySelector(
+                            ".mensagem"
+                        );
+
+                    //////////////////////////////////////
+                    // ATIVA CARD
+                    //////////////////////////////////////
+
+                    card.classList.add("ativo");
+
+                    //////////////////////////////////////
+                    // MOSTRA TEXTO
+                    //////////////////////////////////////
+
+                    mensagem.classList.add("show");
+
+                    //////////////////////////////////////
+                    // REMOVE DEPOIS
+                    //////////////////////////////////////
+
+                    setTimeout(() => {
+
+                        card.classList.remove(
+                            "ativo"
+                        );
+
+                        mensagem.classList.remove(
+                            "show"
+                        );
+
+                    }, 2000);
+
+                }
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>
